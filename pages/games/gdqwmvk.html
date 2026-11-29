@@ -1,0 +1,20 @@
+---
+permalink: games/gdqwmvk
+title: Reaction Time
+description: "Wait for the signal and test how fast you react."
+games_page: true
+game_script: games/reaction-time.js
+---
+
+<section class="game-page" aria-labelledby="reaction-title">
+    <div class="game-panel">
+        <h2 id="reaction-title">Reaction Time</h2>
+        <p class="game-intro">Press Start, wait for the green signal, then click as quickly as you can.</p>
+        <p class="game-status" id="reaction-status" role="status" aria-live="polite" aria-atomic="true">Ready when you are.</p>
+        <button class="reaction-target" id="reaction-target" type="button" disabled>Wait for Start</button>
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="reaction-start" type="button">Start test</button>
+            <button class="btn-outline theme-secondary" id="reaction-reset" type="button">Reset</button>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+---
+permalink: games/gdlfdva
+title: 2048
+description: "Slide and combine matching tiles to reach 2048."
+games_page: true
+game_script: games/game-2048.js
+---
+
+<section class="game-page game-page-with-pad" aria-labelledby="game-2048-title">
+    <div class="game-panel">
+        <h2 id="game-2048-title">2048</h2>
+        <p class="game-intro">Combine matching tiles to make 2048. Swipe the board or tap the controls to move tiles.</p>
+        <p class="game-status" id="game-2048-status" role="status" aria-live="polite" aria-atomic="true">Score: <span id="game-2048-score">0</span><span id="game-2048-message"></span></p>
+        <div class="game-play-layout">
+            <div class="tile-board" id="tile-board" role="grid" aria-label="2048 game board">
+                <div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div>
+                <div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div>
+                <div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div>
+                <div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div><div class="tile-cell" role="gridcell" data-tile></div>
+            </div>
+            <div class="gamepad-panel" role="group" aria-label="Move tiles">
+                <p class="gamepad-title">Gamepad</p>
+                <div class="tile-controls gamepad-controls">
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-move="up" aria-label="Move tiles up">↑</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-move="left" aria-label="Move tiles left">←</button>
+                    <span class="gamepad-center" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-move="right" aria-label="Move tiles right">→</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-move="down" aria-label="Move tiles down">↓</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="gamepad-actions">
+                    <button class="btn-outline theme-secondary gamepad-action" id="game-2048-reset" type="button">New game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

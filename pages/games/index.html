@@ -1,0 +1,17 @@
+---
+permalink: games/
+title: Games
+description: "Play simple browser games on GoDarda. More games will be added over time."
+games_page: true
+---
+
+<div class="games-grid" aria-label="Games available to play">
+    {%- for game in site.data.games.games -%}
+    <a class="game-card" href="{{ game.url | relative_url }}">
+        <span class="game-card-icon" aria-hidden="true"><i class="bi {{ game.icon }}"></i></span>
+        <h2>{{ game.title | escape }}</h2>
+        <p>{{ game.description | escape }}</p>
+        <span class="game-card-action">Play now <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {%- endfor -%}
+</div>

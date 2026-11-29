@@ -1,0 +1,31 @@
+---
+permalink: games/gdyszgl
+title: Tic-Tac-Toe
+description: "Play Tic-Tac-Toe with a friend in your browser."
+games_page: true
+game_script: games/tic-tac-toe.js
+---
+
+<section class="game-page" aria-labelledby="tic-tac-toe-title">
+    <div class="game-panel">
+        <h2 id="tic-tac-toe-title">Tic-Tac-Toe</h2>
+        <p class="game-intro">Two players take turns. Get three marks in a row to win.</p>
+        <p class="game-status" id="tic-tac-toe-status" role="status" aria-live="polite" aria-atomic="true">Player X's turn</p>
+
+        <div class="tic-tac-toe-board" data-tic-tac-toe-board role="group" aria-label="Tic-Tac-Toe board">
+            <button class="tic-tac-toe-cell" type="button" data-cell="0" aria-label="Row 1, column 1, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="1" aria-label="Row 1, column 2, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="2" aria-label="Row 1, column 3, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="3" aria-label="Row 2, column 1, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="4" aria-label="Row 2, column 2, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="5" aria-label="Row 2, column 3, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="6" aria-label="Row 3, column 1, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="7" aria-label="Row 3, column 2, empty"></button>
+            <button class="tic-tac-toe-cell" type="button" data-cell="8" aria-label="Row 3, column 3, empty"></button>
+        </div>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="tic-tac-toe-reset" type="button">New game</button>
+        </div>
+    </div>
+</section>

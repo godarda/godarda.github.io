@@ -338,8 +338,10 @@
 
             data.forEach(o => {
                 const href = o.href || '#';
-                const lowerTitle = (o.title || '').toLowerCase();
-                const lowerContent = (o.content || '').toLowerCase();
+                const title = o.title == null ? '' : String(o.title);
+                const content = o.content == null ? '' : String(o.content);
+                const lowerTitle = title.toLowerCase();
+                const lowerContent = content.toLowerCase();
 
                 // If we've already seen this link, merge content if necessary but don't add a new entry.
                 if (seen.has(href)) {
@@ -359,10 +361,10 @@
 
                 // Create the final processed item object.
                 const item = {
-                    title: (o.title || '').trim(),
+                    title: title.trim(),
                     href: href,
                     category: o.category,
-                    safeTitle: escapeHtml(o.title || ''), // Pre-escaped for safe rendering.
+                    safeTitle: escapeHtml(title), // Pre-escaped for safe rendering.
                     lowerTitle: matchTitle,
                     lowerContent: lowerContent
                 };
@@ -726,11 +728,11 @@
             const hintsHtml = selected.map(hint => {
                 const sanitizedHint = $('<div>').text(hint).html();
                 const activeClass = (hint === activeText) ? ' active' : '';
-                return `<a href="javascript:void(0);" class="btn-outline theme-secondary btn-sm rounded-pill${activeClass}" style="margin: 2px; font-size: 12px;">${sanitizedHint}</a>`;
+                return `<a href="javascript:void(0);" class="btn-outline theme-secondary btn-sm rounded-pill${activeClass}">${sanitizedHint}</a>`;
             }).join(' ');
 
             const spinClass = spin ? 'spin-animation' : '';
-            const refreshBtn = `<a href="javascript:void(0);" id="refresh-hints" class="btn-outline theme-secondary btn-sm rounded-pill" style="margin: 2px; font-size: 12px;" title="Refresh hints"><i class="bi bi-arrow-clockwise ${spinClass}"></i></a>`;
+            const refreshBtn = `<a href="javascript:void(0);" id="refresh-hints" class="btn-outline theme-secondary btn-sm rounded-pill" title="Refresh hints"><i class="bi bi-arrow-clockwise ${spinClass}"></i></a>`;
 
             $hintsContainer.html(hintsHtml + refreshBtn);
 

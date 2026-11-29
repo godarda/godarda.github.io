@@ -1,0 +1,22 @@
+---
+permalink: games/gdcydhy
+title: Hangman
+description: "Guess the hidden word one letter at a time."
+games_page: true
+game_script: games/hangman.js
+---
+
+<section class="game-page" aria-labelledby="hangman-title">
+    <div class="game-panel">
+        <h2 id="hangman-title">Hangman</h2>
+        <p class="game-intro">Guess the word before you run out of tries.</p>
+        <p class="game-status" id="hangman-status" role="status" aria-live="polite" aria-atomic="true">Guesses remaining: 7</p>
+        <p class="hangman-clue" id="hangman-clue"></p>
+        <div class="hangman-word" id="hangman-word" aria-label="Word to guess" aria-live="polite"></div>
+        <div class="hangman-keyboard" id="hangman-keyboard" role="group" aria-label="Choose a letter"></div>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="hangman-reset" type="button">New word</button>
+        </div>
+    </div>
+</section>

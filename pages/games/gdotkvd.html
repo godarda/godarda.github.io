@@ -1,0 +1,27 @@
+---
+permalink: games/gdotkvd
+title: Word Scramble
+description: "Unscramble the letters to solve the word puzzle."
+games_page: true
+game_script: games/word-scramble.js
+---
+
+<section class="game-page" aria-labelledby="scramble-title">
+    <div class="game-panel">
+        <h2 id="scramble-title">Word Scramble</h2>
+        <p class="game-intro">Use the clue to put these letters back in order.</p>
+        <p class="game-status" id="scramble-clue" aria-live="polite"></p>
+        <div class="scramble-display" id="scramble-display" aria-label="Scrambled word"></div>
+
+        <form class="scramble-form" id="scramble-form">
+            <label for="word-input">Your answer</label>
+            <input class="word-input" id="word-input" name="answer" type="text" autocomplete="off" autocapitalize="characters" required>
+            <button class="btn-outline theme-secondary" id="word-submit" type="submit">Check word</button>
+        </form>
+        <p class="game-status" id="scramble-status" role="status" aria-live="polite" aria-atomic="true">Unscramble the letters to win.</p>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="scramble-reset" type="button">New word</button>
+        </div>
+    </div>
+</section>
