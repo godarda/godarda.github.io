@@ -1,3 +1,7 @@
+/* --------------------------------------------------------------------------------------------- */
+/* Responsive header, sidebars, and site navigation across viewport sizes. */
+/* --------------------------------------------------------------------------------------------- */
+/* Mobile header controls and slide-out sidebars. */
 @media (max-width: 767.98px) {
     div.navbar-brand {
         display: flex;
@@ -6,9 +10,38 @@
         position: fixed;
     }
 
+    #navbar-brand {
+        margin-left: 50px;
+    }
+
     div.navbar-brand>a {
         display: inline-flex;
         align-items: center;
+    }
+
+    #lsidebar,
+    #rsidebar {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 1px solid color-mix(in srgb, var(--section-accent, var(--other)) 12%, var(--surface-border));
+        border-radius: 50%;
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 2%, var(--wvnav));
+        transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    #lsidebar:hover,
+    #rsidebar:hover,
+    #lsidebar:focus-visible,
+    #rsidebar:focus-visible {
+        border-color: color-mix(in srgb, var(--section-accent, var(--other)) 58%, var(--surface-border));
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 14%, var(--wvnav));
+    }
+
+    #lsidebar:focus-visible,
+    #rsidebar:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--section-accent, var(--other)) 60%, transparent);
+        outline-offset: 2px;
     }
 
     .rightsidebar-collapse,
@@ -45,6 +78,7 @@
     }
 }
 
+/* Show the site navigation inline on tablet and desktop. */
 @media (min-width: 768px) {
     .rightsidebar-collapse {
         display: flex;
@@ -52,12 +86,14 @@
     }
 }
 
+/* Hide the section-menu toggle while the sidebar is visible. */
 @media (min-width: 768px) and (max-width: 1038.98px) {
     #lsidebar {
         display: none;
     }
 }
 
+/* Collapsed site-navigation popup for mobile and tablet widths. */
 @media (max-width: 1038.98px) {
     #rightsidebar {
         position: fixed;
@@ -65,7 +101,7 @@
         right: 8px;
         bottom: auto;
         display: block;
-        width: min(280px, calc(100vw - 16px));
+        width: min(220px, calc(100vw - 16px));
         max-height: calc(100vh - 74px);
         max-height: calc(100dvh - 74px);
         padding: 8px;
@@ -105,17 +141,52 @@
     }
 
     #rightsidebar>ul>li.nav-item>a.nav-link {
+        display: flex;
+        width: 100%;
         border-radius: 8px;
-        padding: 10px 12px;
+        padding: 8px 12px;
+        font-size: 17px;
+        font-weight: 500;
     }
 
-    @media (hover: hover) {
-        #rightsidebar>ul>li.nav-item>a.nav-link:hover {
-            background-color: var(--color3);
-        }
+    #rightsidebar>ul>li.nav-item>a.nav-link:hover,
+    #rightsidebar>ul>li.nav-item>a.nav-link:focus-visible {
+        color: var(--navlink-hover);
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 14%, var(--rightsidebar-bc));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 36%, var(--surface-border));
+    }
+
+    [data-bs-theme="dark"] #rightsidebar>ul>li.nav-item>a.nav-link:hover,
+    [data-bs-theme="dark"] #rightsidebar>ul>li.nav-item>a.nav-link:focus-visible {
+        color: var(--navlink-hover);
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 28%, var(--rightsidebar-bc));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 48%, var(--surface-border));
     }
 }
 
+/* Desktop navigation hover accents and vertical alignment. */
+@media (min-width: 1039px) {
+    #rightsidebar .navbar-nav > .nav-item > .nav-link {
+        position: relative;
+        top: -1px;
+    }
+
+    #rightsidebar>ul>li.nav-item>a.nav-link:hover,
+    #rightsidebar>ul>li.nav-item>a.nav-link:focus-visible {
+        color: var(--navlink-hover);
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 14%, var(--wvnav));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 36%, var(--surface-border));
+    }
+
+    [data-bs-theme="dark"] #rightsidebar>ul>li.nav-item>a.nav-link:hover,
+    [data-bs-theme="dark"] #rightsidebar>ul>li.nav-item>a.nav-link:focus-visible {
+        background-color: color-mix(in srgb, var(--section-accent, var(--other)) 28%, var(--wvnav));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 48%, var(--surface-border));
+    }
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Global page layout, typography, and shared element defaults. */
 /* --------------------------------------------------------------------------------------------- */
 
 :root {
@@ -132,6 +203,7 @@ body:not(.is-webview) {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 body {
@@ -197,6 +269,8 @@ iframe {
     border-radius: 0px 0px 5px 5px;
 }
 
+/* --------------------------------------------------------------------------------------------- */
+/* Navbar layout, theme controls, and shared link behavior. */
 /* --------------------------------------------------------------------------------------------- */
 
 nav {
@@ -266,6 +340,37 @@ li.nav-item>a.nav-link:focus {
     background-color: var(--color1);
 }
 
+/* Theme-menu selected, hover, and keyboard-focus states. */
+#bd-theme-menu .menu-item {
+    transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+#bd-theme-menu .menu-item[aria-pressed="true"],
+#bd-theme-menu .menu-item.active {
+    color: var(--textcolor);
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 14%, var(--board-bc));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 45%, var(--surface-border));
+}
+
+#bd-theme-menu .menu-item:hover,
+#bd-theme-menu .menu-item:focus-visible {
+    color: var(--textcolor);
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 28%, var(--board-bc));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 70%, var(--surface-border));
+}
+
+[data-bs-theme="dark"] #bd-theme-menu .menu-item[aria-pressed="true"],
+[data-bs-theme="dark"] #bd-theme-menu .menu-item.active {
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 22%, var(--board-bc));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 50%, var(--surface-border));
+}
+
+[data-bs-theme="dark"] #bd-theme-menu .menu-item:hover,
+[data-bs-theme="dark"] #bd-theme-menu .menu-item:focus-visible {
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 38%, var(--board-bc));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--other)) 72%, var(--surface-border));
+}
+
 a,
 a:hover,
 a.nav-link,
@@ -278,7 +383,7 @@ span.nav-link:hover {
 }
 
 .jumbotron {
-    padding: 82px 0px 28px;
+    padding: 99px 0px 13px;
     margin-bottom: 0;
     border-radius: 0px;
     border-bottom: 0;
@@ -286,8 +391,45 @@ span.nav-link:hover {
     color: var(--bnw);
 }
 
-body.category-page .jumbotron {
-    background-image: linear-gradient(180deg, var(--bs-bg-body), color-mix(in srgb, var(--section-accent) 2%, var(--bs-bg-body)));
+.jumbotron-no-search {
+    padding-bottom: 37px;
+}
+
+/* Search header, hints, and page-specific accent styling. */
+body.games-page {
+    --section-accent: var(--other);
+}
+
+body.category-page .jumbotron,
+body.games-page .jumbotron {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--section-accent) 2%, var(--bs-bg-body)),
+        color-mix(in srgb, var(--section-accent) 6%, var(--bs-bg-body))
+    );
+}
+
+#hints-container #search-hints a.btn-outline.theme-secondary {
+    border-color: color-mix(in srgb, var(--section-accent, var(--other)) 35%, var(--surface-border));
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+#hints-container #search-hints a.btn-outline.theme-secondary:hover,
+#hints-container #search-hints a.btn-outline.theme-secondary:focus-visible,
+#hints-container #search-hints a.btn-outline.theme-secondary.active {
+    border-color: color-mix(in srgb, var(--section-accent, var(--other)) 68%, var(--surface-border));
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 14%, var(--board-bc));
+}
+
+#hints-container #search-hints a.btn-outline.theme-secondary:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--section-accent, var(--other)) 45%, transparent);
+    outline-offset: 2px;
+}
+
+[data-bs-theme="dark"] #hints-container #search-hints a.btn-outline.theme-secondary:hover,
+[data-bs-theme="dark"] #hints-container #search-hints a.btn-outline.theme-secondary:focus-visible,
+[data-bs-theme="dark"] #hints-container #search-hints a.btn-outline.theme-secondary.active {
+    background-color: color-mix(in srgb, var(--section-accent, var(--other)) 24%, var(--board-bc));
 }
 
 .category-page div.boardtitle,
@@ -304,14 +446,36 @@ body.category-page .jumbotron {
     );
 }
 
-.category-page .jumbotron h6[id^="fc-"] {
+.category-page div.board {
+    border-color: var(--section-border);
+}
+
+.category-page div.boardtitle {
+    border-bottom-color: var(--section-border);
+}
+
+.category-page div.boardtitle ~ a {
+    background-color: var(--section-card-bg);
+    background-image: none;
+    border-bottom-color: var(--section-border);
+}
+
+.category-page div.boardtitle ~ a:focus,
+.category-page div.boardtitle ~ a:hover {
+    background-color: var(--section-card-hover-bg);
+    background-image: none;
+}
+
+.category-page .jumbotron h6[id^="fc-"],
+.games-page .jumbotron h6[id^="fc-"] {
     position: relative;
     display: inline-block;
     padding-bottom: 9px !important;
     color: var(--section-accent);
 }
 
-.category-page .jumbotron h6[id^="fc-"]::after {
+.category-page .jumbotron h6[id^="fc-"]::after,
+.games-page .jumbotron h6[id^="fc-"]::after {
     position: absolute;
     right: 20%;
     bottom: 3px;
@@ -329,9 +493,14 @@ body.category-page .jumbotron {
 }
 
 .jumbotron + main > .container {
-    padding-top: 28px;
+    padding-top: 43px;
 }
 
+.jumbotron + main > .container > .board {
+    margin-bottom: 43px;
+}
+
+/* Program cards and their hover treatment. */
 div.procard {
     background-color: var(--board-bc);
     border: 1px solid var(--surface-border);
@@ -353,6 +522,102 @@ div.procard {
     }
 }
 
+/* --------------------------------------------------------------------------------------------- */
+/* Shared catalog cards for Games, Tools, and Learn landing pages. */
+/* --------------------------------------------------------------------------------------------- */
+
+.games-grid,
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 28px;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 1199.98px) {
+    .games-grid,
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 899.98px) {
+    .games-grid,
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .games-grid,
+    .catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.game-card,
+.catalog-card {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    background-color: var(--board-bc);
+    color: var(--textcolor);
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible,
+.catalog-card:hover,
+.catalog-card:focus-visible {
+    border-color: color-mix(in srgb, var(--other) 58%, var(--surface-border));
+    background-color: color-mix(in srgb, var(--other) 6%, var(--board-bc));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--other) 10%, transparent);
+    color: var(--textcolor);
+    transform: translateY(-2px);
+}
+
+.game-card-icon,
+.catalog-card-icon {
+    margin-bottom: 12px;
+    color: var(--other);
+    font-size: 1.75rem;
+}
+
+.game-card h2,
+.catalog-card h2 {
+    margin: 0 0 8px;
+    color: var(--bnw);
+    font-size: 1.25rem;
+}
+
+.game-card p,
+.catalog-card p {
+    margin: 0 0 16px;
+    padding: 0;
+    color: var(--textcolor);
+    line-height: 1.5;
+}
+
+.game-card-action,
+.catalog-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--other);
+    font-weight: 600;
+}
+
+/* End shared catalog card styles. */
+
+/* --------------------------------------------------------------------------------------------- */
+/* Code examples and preformatted output. */
 /* --------------------------------------------------------------------------------------------- */
 
 pre {
@@ -506,6 +771,8 @@ span.codecard {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Expand/collapse controls for content cards. */
+/* --------------------------------------------------------------------------------------------- */
 
 div.card[data-bs-toggle="collapse"] .show {
     display: none;
@@ -531,6 +798,8 @@ div.collapsed[aria-expanded="false"] {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Section sidebar layout, links, and active states. */
+/* --------------------------------------------------------------------------------------------- */
 
 .sidebar {
     position: fixed;
@@ -553,7 +822,8 @@ div.collapsed[aria-expanded="false"] {
     scrollbar-width: thin;
 }
 
-.category-page .sidebar {
+.category-page .sidebar,
+.games-page .sidebar {
     border-right-color: color-mix(in srgb, var(--section-accent) 28%, var(--surface-border));
     border-top-color: var(--surface-border);
     background-image: linear-gradient(
@@ -563,28 +833,34 @@ div.collapsed[aria-expanded="false"] {
     );
 }
 
+.games-page .sidebar-scroll > a.sidebar-item-active.games {
+    border: 1px solid color-mix(in srgb, var(--section-accent) 30%, var(--surface-border));
+    border-left: 3px solid color-mix(in srgb, var(--section-accent) 58%, var(--sidebar-bc));
+    background-image: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--section-accent) 7%, var(--board-bc)),
+        var(--board-bc) 78%
+    );
+}
+
 .category-page div.board {
     border-color: var(--section-border);
     box-shadow: 0 2px 8px color-mix(in srgb, var(--section-accent) 10%, transparent);
 }
 
 .category-page div.boardtitle ~ a {
-    background-color: var(--section-card-bg);
-    background-image: linear-gradient(
-        100deg,
-        color-mix(in srgb, var(--section-accent) 8%, var(--board-bc)),
-        color-mix(in srgb, var(--section-accent) 2%, var(--board-bc))
-    );
+    border-bottom-color: var(--section-border);
 }
 
 .category-page div.boardtitle ~ a:focus,
 .category-page div.boardtitle ~ a:hover {
     background-color: var(--section-card-hover-bg);
-    background-image: linear-gradient(
-        100deg,
-        color-mix(in srgb, var(--section-accent) 12%, var(--board-bc)),
-        color-mix(in srgb, var(--section-accent) 5%, var(--board-bc))
-    );
+}
+
+.category-page div.boardtitle ~ a,
+.category-page div.boardtitle ~ a:focus,
+.category-page div.boardtitle ~ a:hover {
+    border-left-color: transparent;
 }
 
 .category-page div.boardtitle,
@@ -594,7 +870,7 @@ div.collapsed[aria-expanded="false"] {
 .category-page div.box.card-header {
     border-top-color: var(--section-border);
     border-right-color: var(--section-border);
-    border-bottom-color: var(--section-border    );
+    border-bottom-color: var(--section-border);
 }
 
 .category-page div.terminalcard {
@@ -654,11 +930,15 @@ div.collapsed[aria-expanded="false"] {
     border-radius: 0 0 8px 8px;
 }
 
-.category-page div.boardtitle ~ a,
 .category-page div.box.card-footer,
 .category-page div.infocard,
 .category-page pre.editorcard {
     border-color: var(--section-detail-border);
+}
+
+.category-page div.boardtitle ~ a {
+    border-color: var(--section-border);
+    border-left-color: transparent;
 }
 
 .category-page div.infocard {
@@ -669,8 +949,9 @@ div.collapsed[aria-expanded="false"] {
     display: block;
     width: 100%;
     min-width: 0;
-    padding: 10px 12px;
-    margin: 2px 0;
+    min-height: 43px;
+    padding: 9px 12px;
+    margin: 0;
     color: var(--sidebar-tc);
     border-radius: 8px;
     border-left: 3px solid transparent;
@@ -706,22 +987,38 @@ a.sidebar-item-active {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Content boards, lists, and interactive cards. */
+/* --------------------------------------------------------------------------------------------- */
 
 div.board {
     overflow: hidden;
     border-radius: 8px;
     border: 1px solid var(--surface-border);
     box-shadow: 0 2px 6px rgba(30, 45, 65, 0.04);
-    margin-bottom: 30px;
+    margin-bottom: 43px;
 }
 
 div.boardtitle {
     border-bottom: 1px solid var(--surface-border);
-    padding: 11px 14px;
+    padding: 9px 14px;
     font-weight: 600;
     font-size: 1rem;
     color: var(--bnw);
     background-color: var(--board-header-bg);
+}
+
+.learn-intro-copy {
+    padding: 12px 16px;
+}
+
+.learn-intro-copy p {
+    margin: 0 0 12px;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.learn-intro-copy p:last-child {
+    margin-bottom: 0;
 }
 
 div.boardtitle~a {
@@ -770,6 +1067,8 @@ a.card.disabled {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* About-page panel styling. */
+/* --------------------------------------------------------------------------------------------- */
 
 div.about {
     background-color: var(--board-bc);
@@ -784,6 +1083,8 @@ div.about>h5 {
     border-bottom: 1px solid var(--surface-border);
 }
 
+/* --------------------------------------------------------------------------------------------- */
+/* Reusable content panel headers, bodies, and footers. */
 /* --------------------------------------------------------------------------------------------- */
 
 div.box.card-header {
@@ -807,6 +1108,8 @@ div.box.card-footer {
     border-radius: 0px 0px 5px 5px;
 }
 
+/* --------------------------------------------------------------------------------------------- */
+/* Form controls, input states, and shared button sizing. */
 /* --------------------------------------------------------------------------------------------- */
 
 input[type="text"]
@@ -908,6 +1211,8 @@ option {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Footer layout, dialogs, and shared icons. */
+/* --------------------------------------------------------------------------------------------- */
 
 div.footer {
     border-top: 1px solid var(--surface-border);
@@ -959,6 +1264,8 @@ a.back-to-top>i.svgicon {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Copyright bar, keyboard focus, and reduced-motion behavior. */
+/* --------------------------------------------------------------------------------------------- */
 
 .copyright-footer {
     background-color: var(--footer-bg);
@@ -1002,6 +1309,8 @@ textarea:focus-visible,
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* Floating site action pill. */
+/* --------------------------------------------------------------------------------------------- */
 
 #global-action-pill {
     position: fixed;
@@ -1026,7 +1335,7 @@ textarea:focus-visible,
     color: var(--bnw);
     display: flex;
     align-items: center;
-    padding: 8px 14px;
+    padding: 5.5px 14px;
     border-radius: 25px;
     transition: background-color .2s ease-in-out;
 }

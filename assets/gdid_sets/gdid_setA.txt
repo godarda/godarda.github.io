@@ -1,15 +1,3 @@
-gdyszgl
-gdsdiad
-gdvmeeo
-gduvkre
-gdotkvd
-gdcydhy
-gdwkhgh
-gdlfdva
-gdvawwg
-gdvaoyn
-gdzfgwg
-gdqwmvk
 gdkowvz
 gdbzvwc
 gdusaww
@@ -4998,3 +4986,15 @@ gdwwzzn - README.md (line 49); README.md (line 97)
 gdabdte - README.md (line 49); README.md (line 98)
 gddndwy - README.md (line 66); README.md (line 99)
 gdaepzd - README.md (line 100); README.md (line 71)
+gdyszgl - pages/games/gdyszgl.html
+gdsdiad - pages/games/gdsdiad.html
+gdvmeeo - pages/games/gdvmeeo.html
+gduvkre - pages/games/gduvkre.html
+gdotkvd - pages/games/gdotkvd.html
+gdcydhy - pages/games/gdcydhy.html
+gdwkhgh - pages/games/gdwkhgh.html
+gdlfdva - pages/games/gdlfdva.html
+gdvawwg - pages/games/gdvawwg.html
+gdvaoyn - pages/games/gdvaoyn.html
+gdzfgwg - pages/games/gdzfgwg.html
+gdqwmvk - pages/games/gdqwmvk.html

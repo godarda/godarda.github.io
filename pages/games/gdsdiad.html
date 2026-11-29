@@ -1,0 +1,25 @@
+---
+permalink: games/gdsdiad
+title: Rock Paper Scissors
+description: "Play Rock Paper Scissors against the computer."
+games_page: true
+game_script: games/rock-paper-scissors.js
+---
+
+<section class="game-page" aria-labelledby="rock-paper-scissors-title">
+    <div class="game-panel">
+        <h2 id="rock-paper-scissors-title">Rock Paper Scissors</h2>
+        <p class="game-intro">Choose rock, paper, or scissors to play a round against the computer.</p>
+        <p class="game-status" id="rps-status" role="status" aria-live="polite" aria-atomic="true">Choose your move to start.</p>
+
+        <div class="rps-choices" role="group" aria-label="Choose your move">
+            <button class="rps-choice" type="button" data-choice="rock">Rock</button>
+            <button class="rps-choice" type="button" data-choice="paper">Paper</button>
+            <button class="rps-choice" type="button" data-choice="scissors">Scissors</button>
+        </div>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="rps-reset" type="button">Reset round</button>
+        </div>
+    </div>
+</section>

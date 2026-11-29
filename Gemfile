@@ -32,6 +32,9 @@ gem "http_parser.rb", "~> 0.6.0", platforms: [:jruby]
 
 # Standard library gems (explicitly listed for compatibility or bundling)
 gem "csv"           # CSV parsing and generation
+if Gem.win_platform? && RUBY_VERSION.start_with?("4.0.")
+  gem "json", "= 2.18.3" # Use Ruby 4.0's default JSON extension on Windows.
+end
 gem "logger"        # Logging utilities
 gem "base64"        # Base64 encoding and decoding
 gem "webrick"       # Required for Jekyll 4.x on Ruby 3.x

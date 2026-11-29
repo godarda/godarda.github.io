@@ -20,6 +20,13 @@
     <link rel="stylesheet" href="{{ site.bs_icons }}">
     <link rel="stylesheet" type="text/css" href="{{ site.gd_color_css | relative_url }}">
     <link rel="stylesheet" type="text/css" href="{{ site.gd_css | relative_url }}">
+    {%- if page.games_page -%}
+    <link rel="stylesheet" href="{{ '/assets/css/games.css' | relative_url }}">
+    {%- endif -%}
+    {%- if page.game_script -%}
+    <script defer src="{{ '/assets/js/games/touch-controls.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/' | append: page.game_script | relative_url }}"></script>
+    {%- endif -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
@@ -65,7 +72,13 @@
 </head>
 
 {%- assign path = page.url | split: '/' -%}
+{%- assign is_game_detail_page = false -%}
+{%- if path[1] == 'games' and path[2] != nil -%}{%- assign is_game_detail_page = true -%}{%- endif -%}
 {%- if path[1] == nil -%}{%- assign home = true -%}{%- endif -%}
+{%- assign is_learn_topic_page = false -%}
+{%- if page.path contains 'pages/learn/' and path[1] != 'learn' and path[2] == nil -%}
+    {%- assign is_learn_topic_page = true -%}
+{%- endif -%}
 {%- assign seg_key = path[1] | default: '' -%}
 {%- assign seg_obj = site.data.gd.segments | where: 'url', seg_key | first -%}
 
@@ -75,7 +88,11 @@
         {%- assign parent = seg_obj.parent -%}
     {%- endif -%}
 {%- else -%}
-    {%- assign segment = site.title -%}
+    {%- if seg_key == 'games' -%}
+        {%- assign segment = 'Games' -%}
+    {%- else -%}
+        {%- assign segment = site.title -%}
+    {%- endif -%}
 {%- endif -%}
 
 {%- assign gd = nil -%}
@@ -107,11 +124,15 @@
     {%- endfor -%}
 {%- endif -%}
 
+{%- if seg_key == 'games' and path[2] != nil -%}
+    {%- assign child = page.title -%}
+{%- endif -%}
+
 {%- unless parent -%}
     {%- if seg_key == '' -%}
         {%- assign parent = ' GoDarda' -%}
     {%- else -%}
-        {%- assign parent = ' / ' | append: segment | append: ' / ' -%}
+        {%- assign parent = segment -%}
     {%- endif -%}
 {%- endunless -%}
 
@@ -120,12 +141,14 @@
 {%- if category_urls contains path[1] -%}
     {%- assign category_class = "category-page category-" | append: path[1] -%}
 {%- endif -%}
-<body class="{{ category_class }}">
+{%- assign body_class = category_class -%}
+{%- if path[1] == 'games' -%}{%- assign body_class = 'games-page' -%}{%- endif -%}
+<body class="{{ body_class }}">
 {%- assign main_pages = "settings,shubhamrdarda,testapp,learn,tools" | split: ',' -%}
 {%- if home or main_pages contains path[1] -%}{%- assign is_sidebar_page = false -%}
 {%- else -%}{%- assign is_sidebar_page = true -%}{%- endif -%}
 
-<nav class="navbar lg:navbar-expand fixed-top{% if is_sidebar_page or path[1] == 'learn' or path[1] == 'tools' or path[1] == 'settings' %} navbar-jumbotron{% endif %}">
+<nav class="navbar lg:navbar-expand fixed-top{% if is_sidebar_page or path[1] == 'learn' or path[1] == 'tools' or path[1] == 'games' or path[1] == 'settings' %} navbar-jumbotron{% endif %}">
     <div class="container-fluid">
         {%- unless is_sidebar_page -%}
         <div class="navbar-brand" style="margin-left: 0px;">
@@ -140,26 +163,38 @@
                 <a id="fc-{{ path[1] }}" href="{{ path[1] }}/{{ path[2] }}" class="d-inline-flex align-items-center"><span class="d-inline-block text-truncate" style="max-width: 20ch;">{{ child }}</span><i class="bi bi-chevron-compact-right ms-1"></i></a>
             {%- endif -%}
         </div>
-        <button id="lsidebar" class="navbar-toggler p-0" type="button" data-bs-toggle="leftsidebar" data-bs-target="#leftsidebar" aria-label="lsidebar"><span class="navbar-toggler-icon"></span></button>
+        <button id="lsidebar" class="navbar-toggler p-0" type="button" data-bs-toggle="leftsidebar" data-bs-target="#leftsidebar" aria-label="Section navigation"><span class="navbar-toggler-icon"></span></button>
         <div id="leftsidebar" class="sidebar leftsidebar-collapse col-3 sm:col-3 md:col-3 lg:col-3 xl:col-2 2xl:col-2">
             <div class="sidebar-scroll">
-            {%- assign root_title = seg_obj.title | default: segment -%}
-            {%- assign root_url = seg_obj.url | default: path[1] -%}
-            {%- assign active_root = "" -%}
-            {%- if path[1] == root_url and path[2] == nil -%}{%- assign active_root = "sidebar-item-active" -%}{%- endif -%}
-            <a class="nav-link {{ active_root }} {{ path[1] }}" href="{{ root_url }}">{{ root_title }}</a>
-            {%- for item in gd.grandparent -%}
-                {%- assign active_item = "" -%}
-                {%- assign item_parts = item.url | split: '/' -%}
-                {%- if path[2] == item_parts[1] -%}{%- assign active_item = "sidebar-item-active" -%}{%- endif -%}
-                <a class="nav-link {{ active_item }} {{ path[1] }}" href="{{ item.url }}">{{ item.parent }}</a>
-            {%- endfor -%}
+            {%- if path[1] == 'games' -%}
+                {%- assign active_root = "" -%}
+                {%- if path[2] == nil -%}{%- assign active_root = "sidebar-item-active" -%}{%- endif -%}
+                <a class="nav-link {{ active_root }} games" href="{{ '/games/' | relative_url }}">Games</a>
+                {%- for game in site.data.games.games -%}
+                    {%- assign game_url_parts = game.url | split: '/' -%}
+                    {%- assign active_game = "" -%}
+                    {%- if path[2] == game_url_parts[2] -%}{%- assign active_game = "sidebar-item-active" -%}{%- endif -%}
+                    <a class="nav-link {{ active_game }} games" href="{{ game.url | relative_url }}">{{ game.title | escape }}</a>
+                {%- endfor -%}
+            {%- else -%}
+                {%- assign root_title = seg_obj.title | default: segment -%}
+                {%- assign root_url = seg_obj.url | default: path[1] -%}
+                {%- assign active_root = "" -%}
+                {%- if path[1] == root_url and path[2] == nil -%}{%- assign active_root = "sidebar-item-active" -%}{%- endif -%}
+                <a class="nav-link {{ active_root }} {{ path[1] }}" href="{{ root_url }}">{{ root_title }}</a>
+                {%- for item in gd.grandparent -%}
+                    {%- assign active_item = "" -%}
+                    {%- assign item_parts = item.url | split: '/' -%}
+                    {%- if path[2] == item_parts[1] -%}{%- assign active_item = "sidebar-item-active" -%}{%- endif -%}
+                    <a class="nav-link {{ active_item }} {{ path[1] }}" href="{{ item.url }}">{{ item.parent }}</a>
+                {%- endfor -%}
+            {%- endif -%}
             </div>
         </div>
         {%- endunless -%}
 
         <a id="settings" href="settings" style="display: none; font-size: 20px;" class="ms-auto bi bi-gear{% if path[1] == 'settings' %} active{% endif %}"></a>
-        <button id="rsidebar" class="ms-auto navbar-toggler p-0" type="button" data-bs-toggle="rightsidebar" data-bs-target="#rightsidebar" aria-label="rsidebar" style="display: none;"><span class="navbar-toggler-icon"></span></button>
+        <button id="rsidebar" class="ms-auto navbar-toggler p-0" type="button" data-bs-toggle="rightsidebar" data-bs-target="#rightsidebar" aria-label="Site navigation" style="display: none;"><span class="navbar-toggler-icon"></span></button>
         <div id="rightsidebar" class="rightsidebar-collapse justify-content-end">
             <ul class="navbar-nav">
                 {%- if path[1] != nil -%}
@@ -170,6 +205,9 @@
                 {%- endif -%}
                 {%- if path[1] != "tools" -%}
                 <li class="nav-item"><a class="nav-link" href="tools"><i class="navsvg bi bi-tools"></i> Tools</a></li>
+                {%- endif -%}
+                {%- if path[1] != "games" -%}
+                <li class="nav-item"><a class="nav-link" href="games"><i class="navsvg bi bi-controller"></i> Games</a></li>
                 {%- endif -%}
                 {%- if path[1] != "about" -%}
                 <li class="nav-item"><a class="nav-link" href="about"><i class="navsvg bi bi-info-circle"></i> About</a></li>
@@ -192,26 +230,40 @@
         {%- include search.html -%}
     {%- endif -%}
     {%- unless is_sidebar_page -%}
-    {%- if path[1] == "learn" or path[1] == "tools" or path[1] == "settings" -%}
-    <div class="jumbotron text-center">
+    {%- unless is_game_detail_page -%}
+    {%- if path[1] == "learn" or path[1] == "tools" or path[1] == "games" or path[1] == "settings" -%}
+    <div class="jumbotron text-center{% if path[1] == 'games' or path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
         <h3>{{ site.title }}</h3>
         <h6 id="fc-{{ path[1] }}" style="padding-bottom: 5px;">{{ segment }}</h6>
-        {%- if path[2] == nil and path[1] != "settings" -%}{%- include search.html -%}{%- endif -%}
+        {%- if path[2] == nil and path[1] != "settings" and path[1] != "games" -%}{%- include search.html -%}{%- endif -%}
     </div>
     {%- endif -%}
+    {%- endunless -%}
     <main class="flex-grow-1"><div class="container">{{ content }}</div></main>
 
     {%- else -%}
-    <div class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 jumbotron text-center">
+    {%- unless is_game_detail_page -%}
+    <div class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 jumbotron text-center{% if path[1] == 'games' or path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
         <h3>{{ site.title }}</h3>
         {%- assign tool_urls = site.data.tools.tools.segments | map: "url" -%}
         {%- if tool_urls contains path[1] -%}<h6 id="fc-{{ path[1] }}">{{ page.title }}</h6>
         {%- else -%}<h6 id="fc-{{ path[1] }}" style="padding-bottom: 5px;">{{ segment }}</h6>{%- endif -%}
-        {%- if path[2] == nil and path[1] != "settings" -%}{%- include search.html -%}{%- endif -%}
+        {%- if path[2] == nil and path[1] != "settings" and path[1] != "games" -%}{%- include search.html -%}{%- endif -%}
     </div>
+    {%- endunless -%}
 
-    <main class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 flex-grow-1" role="main">
+    <main class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 flex-grow-1{% if is_game_detail_page %} game-main{% endif %}" role="main">
         <div class="container">
+            {%- if is_learn_topic_page and page.introduction -%}
+            <div class="board learn-intro">
+                <div class="boardtitle">Introduction to {{ page.title | escape }}</div>
+                <div class="learn-intro-copy">
+                    {%- for paragraph in page.introduction -%}
+                    <p>{{ paragraph | escape }}</p>
+                    {%- endfor -%}
+                </div>
+            </div>
+            {%- endif -%}
             {{ content }}
             {%- for parent in gd.grandparent -%}
             {% if path[1] != "about" and path[2] == nil %}
@@ -228,7 +280,9 @@
                 {%- endif -%}
             {%- endif -%}{%- endif -%}{%- endfor -%}
             {%- if path[1] != nil and path[1] != "about" -%}
+                {%- unless is_game_detail_page -%}
                 {%- include comments.html -%}
+                {%- endunless -%}
                 {% include pagination.html %}
             {%- endif -%}
         </div>

@@ -2,63 +2,95 @@ segments:
   - title: C Programming
     url: c
     parent: "C"
+    icon: bi-code-slash
+    description: "Build a foundation in C syntax, functions, arrays, and memory."
 
   - title: C++ Programming
     url: cpp
     parent: "C++"
+    icon: bi-braces
+    description: "Learn C++ fundamentals, object-oriented design, and efficient programming."
 
   - title: Java Programming
     url: java
     parent: "Java"
+    icon: bi-cup-hot
+    description: "Explore Java fundamentals, object-oriented programming, and application development."
 
   - title: Python Programming
     url: python
     parent: "Python"
+    icon: bi-filetype-py
+    description: "Learn Python basics, data structures, scripting, and practical applications."
 
   - title: Data Science
     url: ds
     parent: "DS"
+    icon: bi-bar-chart-line
+    description: "Explore data analysis, statistics, visualization, and machine learning."
 
   - title: R Programming
     url: r
     parent: "R"
+    icon: bi-graph-up
+    description: "Use R for statistical computing, data manipulation, and visualization."
 
   - title: Julia Programming
     url: julia
     parent: "Julia"
+    icon: bi-lightning-charge
+    description: "Apply Julia to high-performance numerical and scientific computing."
 
   - title: C# Programming
     url: csharp
     parent: "CSharp"
+    icon: bi-file-code
+    description: "Build modern applications with C#, object-oriented programming, and .NET."
 
   - title: Rust Programming
     url: rust
     parent: "Rust"
+    icon: bi-gear-wide-connected
+    description: "Build efficient software with Rust's memory safety and concurrency features."
 
   - title: Data Structures and Algorithms
     url: dsa
     parent: "DSA"
+    icon: bi-diagram-3
+    description: "Practice core data structures, searching, sorting, and problem-solving."
 
   - title: Linux Commands and Scripting
     url: linux
     parent: "Linux"
+    icon: bi-terminal
+    description: "Learn essential Linux commands, shell scripting, and system workflows."
 
   - title: MySQL (Relational Database)
     url: mysql
     parent: "MySQL"
+    icon: bi-database
+    description: "Query and manage relational data with MySQL."
 
   - title: MongoDB (NoSQL Database)
     url: mongodb
     parent: "MongoDB"
+    icon: bi-hdd-stack
+    description: "Work with document data, CRUD operations, and flexible MongoDB schemas."
 
   - title: Computer Graphics
     url: cg
     parent: "CG"
+    icon: bi-palette
+    description: "Explore graphics algorithms, drawing techniques, transformations, and OpenGL."
 
   - title: Selenium WebDriver
     url: selenium
     parent: "Selenium"
+    icon: bi-browser-chrome
+    description: "Automate browser testing with WebDriver, locators, and test frameworks."
 
   - title: Explore Cluster
     url: cluster
     parent: "Cluster"
+    icon: bi-collection
+    description: "Discover a mix of programming languages and automation technologies."

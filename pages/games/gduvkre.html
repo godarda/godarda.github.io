@@ -1,0 +1,25 @@
+---
+permalink: games/gduvkre
+title: Number Guessing
+description: "Guess the hidden number between 1 and 100."
+games_page: true
+game_script: games/number-guessing.js
+---
+
+<section class="game-page" aria-labelledby="number-game-title">
+    <div class="game-panel">
+        <h2 id="number-game-title">Number Guessing</h2>
+        <p class="game-intro">I have picked a number from 1 to 100. Can you find it?</p>
+        <p class="game-status" id="number-status" role="status" aria-live="polite" aria-atomic="true">Enter a number to begin.</p>
+
+        <form class="number-form" id="number-form">
+            <label for="number-input">Your guess</label>
+            <input class="number-input" id="number-input" name="guess" type="number" min="1" max="100" step="1" inputmode="numeric" required>
+            <button class="btn-outline theme-secondary" id="number-submit" type="submit">Guess</button>
+        </form>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="number-reset" type="button">New number</button>
+        </div>
+    </div>
+</section>

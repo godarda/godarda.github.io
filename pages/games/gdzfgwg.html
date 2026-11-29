@@ -1,0 +1,19 @@
+---
+permalink: games/gdzfgwg
+title: Lights Out
+description: "Turn off every light by toggling neighboring cells."
+games_page: true
+game_script: games/lights-out.js
+---
+
+<section class="game-page" aria-labelledby="lights-out-title">
+    <div class="game-panel">
+        <h2 id="lights-out-title">Lights Out</h2>
+        <p class="game-intro">Each move toggles a light and its neighbors. Turn them all off.</p>
+        <p class="game-status" id="lights-out-status" role="status" aria-live="polite" aria-atomic="true">Turn off all the lights.</p>
+        <div class="lights-board" id="lights-board" role="group" aria-label="Lights Out puzzle"></div>
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="lights-out-reset" type="button">New puzzle</button>
+        </div>
+    </div>
+</section>

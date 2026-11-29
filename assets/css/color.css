@@ -11,27 +11,27 @@ layout: none
     --bs-fg-body: var(--textcolor);
     --bs-link-color: var(--hlink);
     --bs-link-hover-color: var(--hlink);
-    --c:                   #0080ff; /* Blue for C programming language */
-    --calculators:         #66b3ff; /* Light blue for calculators */
-    --cg:                  #ff6699; /* Pink for computer graphics */
-    --cluster:             #00bfff; /* Cyan for F# programming language */
-    --converters:          #ff99cc; /* Light pink for converters */
-    --cpp:                 #99e600; /* Bright green for C++ programming language */
-    --csharp:              #b366ff; /* Purple for C# programming language */
-    --ds:                  #cc6666; /* Muted red for data science */
-    --dsa:                 #e6b800; /* Amber for data structures and algorithms */
-    --generators:          #79d2a6; /* Soft green for generators */
-    --java:                #ff8533; /* Warm orange for Java programming language */
-    --julia:               #cc3399; /* Magenta for Julia programming language */
-    --linux:               #ff9966; /* Coral for Linux systems */
-    --mongodb:             #29a329; /* Green for MongoDB database */
-    --mysql:               #4080bf; /* Blue for MySQL database */
-    --python:              #e6e600; /* Vibrant yellow for Python programming language */
-    --r:                   #8080ff; /* Indigo for Lisp programming language */
-    --rust:                #996633; /* Rustic brown for Rust programming language */
-    --selenium:            #00cc66; /* Green for Selenium testing framework */
-    --utilities:           #00ced1; /* Dark Turquoise for utilities */
-    --other:               #00b050; /* Green for miscellaneous or other categories, matching search */
+    --c:                   #5a9bd4; /* Muted blue for C programming language */
+    --calculators:         #6fa8d8; /* Muted blue for calculators */
+    --cg:                  #d17a95; /* Muted pink for computer graphics */
+    --cluster:             #66afc0; /* Muted cyan for F# programming language */
+    --converters:          #d184a8; /* Muted pink for converters */
+    --cpp:                 #8da95a; /* Muted green for C++ programming language */
+    --csharp:              #a783c6; /* Muted purple for C# programming language */
+    --ds:                  #b97070; /* Muted red for data science */
+    --dsa:                 #b39a50; /* Muted amber for data structures and algorithms */
+    --generators:          #6ca989; /* Muted green for generators */
+    --java:                #d38b62; /* Muted orange for Java programming language */
+    --julia:               #b56691; /* Muted magenta for Julia programming language */
+    --linux:               #cc866b; /* Muted coral for Linux systems */
+    --mongodb:             #5a9b6b; /* Muted green for MongoDB database */
+    --mysql:               #5f8fbb; /* Muted blue for MySQL database */
+    --python:              #c2b65c; /* Muted yellow for Python programming language */
+    --r:                   #8585bc; /* Muted indigo for R programming language */
+    --rust:                #a9835f; /* Muted brown for Rust programming language */
+    --selenium:            #5ea37a; /* Muted green for Selenium testing framework */
+    --utilities:           #58a9aa; /* Muted cyan for utilities */
+    --other:               #64a987; /* Muted green for miscellaneous categories */
     --settings:            var(--other);
 
     --bg_jumbotron:        #050514; /* Background color for jumbotron */
@@ -62,7 +62,7 @@ layout: none
     --search-field-bg:      #12161a;
     --board-header-bg:      #151a20;
     --surface-border:       #252b34;
-    --search-focus:         #55a47c;
+    --search-focus:         #719b84;
     --footer-bg:            #101317;
     --focus-ring:           #76aa8d;
 
@@ -183,6 +183,38 @@ a.card.codecard[data-category]:focus {
     font-weight: bold;
 }
 
+/* Games use the shared miscellaneous accent rather than a dedicated tool/learn color. */
+a.card.codecard[data-category="games"] {
+    border-left: 3px solid color-mix(in srgb, var(--other) 55%, var(--surface-border));
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--other) 7%, var(--board-bc)), var(--board-bc) 78%);
+}
+
+a.card.codecard[data-category="games"]:hover,
+a.card.codecard[data-category="games"]:focus,
+a.card.codecard[data-category="games"]:focus-visible {
+    border-color: color-mix(in srgb, var(--other) 38%, var(--surface-border));
+    border-left-color: var(--other);
+    background-color: color-mix(in srgb, var(--other) 5%, var(--board-bc));
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--other) 14%, var(--board-bc)), color-mix(in srgb, var(--other) 4%, var(--board-bc)));
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--other) 8%, transparent);
+}
+
+[data-bs-theme="dark"] a.card.codecard[data-category="games"] {
+    border-color: color-mix(in srgb, var(--other) 20%, var(--surface-border));
+    border-left-color: color-mix(in srgb, var(--other) 46%, var(--board-bc));
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--other) 4%, var(--board-bc)), var(--board-bc) 82%);
+}
+
+[data-bs-theme="dark"] a.card.codecard[data-category="games"]:hover,
+[data-bs-theme="dark"] a.card.codecard[data-category="games"]:focus,
+[data-bs-theme="dark"] a.card.codecard[data-category="games"]:focus-visible {
+    border-color: color-mix(in srgb, var(--other) 30%, var(--surface-border));
+    border-left-color: color-mix(in srgb, var(--other) 56%, var(--surface-border));
+    background-color: color-mix(in srgb, var(--other) 7%, var(--board-bc));
+    background-image: linear-gradient(100deg, color-mix(in srgb, var(--other) 9%, var(--board-bc)), color-mix(in srgb, var(--other) 3%, var(--board-bc)));
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--other) 5%, transparent);
+}
+
 {%- for segment in site.data.gd.segments -%}{%- assign s = segment.url | split: '/' -%}
     {%- if urls contains segment.url -%}
         {%- assign color_var = "var(--" | append: segment.url | append: ")" -%}
@@ -207,6 +239,20 @@ a.card.codecard[data-category]:focus {
         background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 7%, var(--board-bc)), var(--board-bc) 78%);
     }
 
+    .catalog-card.{{ s }}
+    {
+        --catalog-accent: {{ color_var }};
+        border-color: color-mix(in srgb, {{ color_var }} 30%, var(--surface-border));
+        border-left: 3px solid color-mix(in srgb, {{ color_var }} 58%, var(--sidebar-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 7%, var(--board-bc)), var(--board-bc) 78%);
+    }
+
+    .catalog-card.{{ s }} .catalog-card-icon,
+    .catalog-card.{{ s }} .catalog-card-action
+    {
+        color: {{ color_var }};
+    }
+
     .procard.{{ s }}:hover,
     .procard.{{ s }}:focus-visible
     {
@@ -218,9 +264,65 @@ a.card.codecard[data-category]:focus {
         transform: none;
     }
 
+    .catalog-card.{{ s }}:hover,
+    .catalog-card.{{ s }}:focus-visible
+    {
+        border-color: color-mix(in srgb, {{ color_var }} 38%, var(--surface-border));
+        border-left-color: color-mix(in srgb, {{ color_var }} 68%, var(--surface-border));
+        background-color: color-mix(in srgb, {{ color_var }} 5%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 14%, var(--board-bc)), color-mix(in srgb, {{ color_var }} 4%, var(--board-bc)));
+        box-shadow: 0 3px 8px color-mix(in srgb, {{ color_var }} 8%, transparent);
+        transform: translateY(-2px);
+    }
+
+    [data-bs-theme="dark"] .procard.{{ s }}
+    {
+        border-color: color-mix(in srgb, {{ color_var }} 20%, var(--surface-border));
+        border-left-color: color-mix(in srgb, {{ color_var }} 46%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 4%, var(--board-bc)), var(--board-bc) 82%);
+    }
+
+    [data-bs-theme="dark"] .catalog-card.{{ s }}
+    {
+        border-color: color-mix(in srgb, {{ color_var }} 20%, var(--surface-border));
+        border-left-color: color-mix(in srgb, {{ color_var }} 46%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 4%, var(--board-bc)), var(--board-bc) 82%);
+    }
+
+    [data-bs-theme="dark"] .procard.{{ s }}:hover,
+    [data-bs-theme="dark"] .procard.{{ s }}:focus-visible
+    {
+        border-color: color-mix(in srgb, {{ color_var }} 30%, var(--surface-border));
+        border-left-color: color-mix(in srgb, {{ color_var }} 56%, var(--surface-border));
+        background-color: color-mix(in srgb, {{ color_var }} 7%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 9%, var(--board-bc)), color-mix(in srgb, {{ color_var }} 3%, var(--board-bc)));
+        box-shadow: 0 2px 6px color-mix(in srgb, {{ color_var }} 5%, transparent);
+        transform: none;
+    }
+
+    [data-bs-theme="dark"] .catalog-card.{{ s }}:hover,
+    [data-bs-theme="dark"] .catalog-card.{{ s }}:focus-visible
+    {
+        border-color: color-mix(in srgb, {{ color_var }} 30%, var(--surface-border));
+        border-left-color: color-mix(in srgb, {{ color_var }} 56%, var(--surface-border));
+        background-color: color-mix(in srgb, {{ color_var }} 7%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 9%, var(--board-bc)), color-mix(in srgb, {{ color_var }} 3%, var(--board-bc)));
+        box-shadow: 0 2px 6px color-mix(in srgb, {{ color_var }} 5%, transparent);
+        transform: translateY(-2px);
+    }
+
     .nav-link.sidebar-item-active.{{ s }}
     {
         background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 13%, var(--sidebar-bc)), color-mix(in srgb, {{ color_var }} 5%, var(--sidebar-bc)));
+    }
+
+    .sidebar-scroll > .nav-link.{{ s }}:not(.sidebar-item-active):hover,
+    .sidebar-scroll > .nav-link.{{ s }}:not(.sidebar-item-active):focus-visible
+    {
+        border-left-color: color-mix(in srgb, {{ color_var }} 68%, var(--sidebar-bc));
+        background-color: color-mix(in srgb, {{ color_var }} 12%, var(--sidebar-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 14%, var(--sidebar-bc)), color-mix(in srgb, {{ color_var }} 5%, var(--sidebar-bc)));
+        color: var(--bnw);
     }
 
     .category-{{ s }} .navbar-brand > a[id^="fc-"]
@@ -304,8 +406,13 @@ a.card.codecard[data-category]:focus {
     }
 
     a.card.codecard[data-category="{{ segment.url }}"]:hover,
-    a.card.codecard[data-category="{{ segment.url }}"]:focus {
+    a.card.codecard[data-category="{{ segment.url }}"]:focus,
+    a.card.codecard[data-category="{{ segment.url }}"]:focus-visible {
+        border-color: color-mix(in srgb, {{ color_var }} 38%, var(--surface-border));
         border-left: 3px solid {{ color_var }};
+        background-color: color-mix(in srgb, {{ color_var }} 5%, var(--board-bc));
+        background-image: linear-gradient(100deg, color-mix(in srgb, {{ color_var }} 14%, var(--board-bc)), color-mix(in srgb, {{ color_var }} 4%, var(--board-bc)));
+        box-shadow: 0 3px 8px color-mix(in srgb, {{ color_var }} 8%, transparent);
     }
     .codecard[data-category="{{ segment.url }}"] mark {
         color: {{ color_var }};

@@ -2,15 +2,23 @@ segments:
 - title: Calculators
   url: calculators
   parent: "Calculators"
+  icon: bi-calculator
+  description: "Solve math expressions and analyze text with quick calculators."
 
 - title: Converters
   url: converters
   parent: "Converters"
+  icon: bi-arrow-left-right
+  description: "Convert temperature, length, weight, and other common units."
 
 - title: Generators
   url: generators
   parent: "Generators"
+  icon: bi-stars
+  description: "Generate strings, numbers, and other useful values."
 
 - title: Utilities
   url: utilities
   parent: "Utilities"
+  icon: bi-tools
+  description: "Find practical utilities for everyday tasks."

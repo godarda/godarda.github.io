@@ -1,0 +1,20 @@
+---
+permalink: games/gdvawwg
+title: Connect Four
+description: "Connect four discs before the other player."
+games_page: true
+game_script: games/connect-four.js
+---
+
+<section class="game-page" aria-labelledby="connect-four-title">
+    <div class="game-panel">
+        <h2 id="connect-four-title">Connect Four</h2>
+        <p class="game-intro">Take turns dropping discs. Connect four in a row to win.</p>
+        <p class="game-status" id="connect-four-status" role="status" aria-live="polite" aria-atomic="true">Player 1's turn.</p>
+        <div class="connect-columns" id="connect-columns" role="group" aria-label="Choose a column"></div>
+        <div class="connect-board" id="connect-board" role="grid" aria-label="Connect Four board"></div>
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="connect-four-reset" type="button">New game</button>
+        </div>
+    </div>
+</section>

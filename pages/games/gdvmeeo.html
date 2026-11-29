@@ -1,0 +1,38 @@
+---
+permalink: games/gdvmeeo
+title: Memory Match
+description: "Play a memory card matching game."
+games_page: true
+game_script: games/memory-match.js
+---
+
+<section class="game-page" aria-labelledby="memory-title">
+    <div class="game-panel">
+        <h2 id="memory-title">Memory Match</h2>
+        <p class="game-intro">Turn over two cards at a time and find all eight matching pairs.</p>
+        <p class="game-status" id="memory-status" role="status" aria-live="polite" aria-atomic="true">Find the matching pairs. Moves: 0</p>
+
+        <div class="memory-board" role="group" aria-label="Memory Match cards">
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 1, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 2, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 3, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 4, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 5, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 6, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 7, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 8, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 9, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 10, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 11, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 12, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 13, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 14, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 15, face down">?</button>
+            <button class="memory-card" type="button" data-memory-card aria-label="Card 16, face down">?</button>
+        </div>
+
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="memory-reset" type="button">New game</button>
+        </div>
+    </div>
+</section>

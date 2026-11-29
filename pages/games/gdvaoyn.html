@@ -1,0 +1,25 @@
+---
+permalink: games/gdvaoyn
+title: Simon Says
+description: "Watch the pattern and repeat it from memory."
+games_page: true
+game_script: games/simon-says.js
+---
+
+<section class="game-page" aria-labelledby="simon-title">
+    <div class="game-panel">
+        <h2 id="simon-title">Simon Says</h2>
+        <p class="game-intro">Watch the lights, then repeat the sequence in the same order.</p>
+        <p class="game-status" id="simon-status" role="status" aria-live="polite" aria-atomic="true">Press Start game to begin.</p>
+        <div class="simon-board" role="group" aria-label="Simon Says color pads">
+            <button class="simon-pad" type="button" data-simon-pad="0" aria-label="Green"></button>
+            <button class="simon-pad" type="button" data-simon-pad="1" aria-label="Red"></button>
+            <button class="simon-pad" type="button" data-simon-pad="2" aria-label="Yellow"></button>
+            <button class="simon-pad" type="button" data-simon-pad="3" aria-label="Blue"></button>
+        </div>
+        <div class="game-actions">
+            <button class="btn-outline theme-secondary" id="simon-start" type="button">Start game</button>
+            <button class="btn-outline theme-secondary" id="simon-reset" type="button">Reset game</button>
+        </div>
+    </div>
+</section>

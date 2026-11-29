@@ -1,0 +1,48 @@
+- title: Tic-Tac-Toe
+  url: /games/gdyszgl
+  description: Play a quick two-player game. Take turns placing X and O to make a row.
+  icon: bi-controller
+- title: Rock Paper Scissors
+  url: /games/gdsdiad
+  description: Pick a move and challenge the computer in a quick round.
+  icon: bi-hand-index-thumb
+- title: Memory Match
+  url: /games/gdvmeeo
+  description: Flip cards and find all eight matching pairs.
+  icon: bi-grid-3x3-gap
+- title: Number Guessing
+  url: /games/gduvkre
+  description: Find the hidden number between 1 and 100.
+  icon: bi-123
+- title: Word Scramble
+  url: /games/gdotkvd
+  description: Unscramble the letters using the clue.
+  icon: bi-shuffle
+- title: Hangman
+  url: /games/gdcydhy
+  description: Guess the hidden word one letter at a time.
+  icon: bi-patch-question
+- title: Snake
+  url: /games/gdwkhgh
+  description: Guide the snake, collect food, and avoid collisions.
+  icon: bi-joystick
+- title: 2048
+  url: /games/gdlfdva
+  description: Slide and combine matching tiles to reach 2048.
+  icon: bi-grid-3x3-gap
+- title: Connect Four
+  url: /games/gdvawwg
+  description: Connect four discs before the other player.
+  icon: bi-circle
+- title: Simon Says
+  url: /games/gdvaoyn
+  description: Watch the pattern and repeat it from memory.
+  icon: bi-music-note-beamed
+- title: Lights Out
+  url: /games/gdzfgwg
+  description: Turn off every light by toggling neighboring cells.
+  icon: bi-lightbulb
+- title: Reaction Time
+  url: /games/gdqwmvk
+  description: Wait for the signal and test how fast you react.
+  icon: bi-stopwatch

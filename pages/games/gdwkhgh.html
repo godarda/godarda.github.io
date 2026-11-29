@@ -1,0 +1,36 @@
+---
+permalink: games/gdwkhgh
+title: Snake
+description: "Guide the snake, collect food, and avoid collisions."
+games_page: true
+game_script: games/snake.js
+---
+
+<section class="game-page game-page-with-pad" aria-labelledby="snake-title">
+    <div class="game-panel">
+        <h2 id="snake-title">Snake</h2>
+        <p class="game-intro">Collect food to score. The snake speeds up as you collect it, so avoid the walls and your tail. Swipe the board or use the controls to steer.</p>
+        <p class="game-status" id="snake-status" role="status" aria-live="polite" aria-atomic="true">Press Start game, then swipe the board or use arrow keys, WASD, or the controls.</p>
+        <div class="game-play-layout">
+            <div class="snake-board" id="snake-board" role="img" aria-label="Snake game board"></div>
+            <div class="gamepad-panel" role="group" aria-label="Snake movement controls">
+                <p class="gamepad-title">Gamepad</p>
+                <div class="snake-controls gamepad-controls">
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-direction="up" aria-label="Move up">↑</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-direction="left" aria-label="Move left">←</button>
+                    <span class="gamepad-center" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-direction="right" aria-label="Move right">→</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                    <button class="gamepad-button" type="button" data-direction="down" aria-label="Move down">↓</button>
+                    <span class="gamepad-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="gamepad-actions">
+                    <button class="btn-outline theme-secondary gamepad-action" id="snake-start" type="button">Start game</button>
+                    <button class="btn-outline theme-secondary gamepad-action" id="snake-reset" type="button">Reset game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
