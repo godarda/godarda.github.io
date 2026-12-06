@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0" />
     <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="robots" content="noindex" /><meta name="keywords" content="404 Page Not Found" /><meta name="description" content="404 Page Not Found" /><meta name="author" content="Shubham Darda" />
+    <meta http-equiv="refresh" content="10; url=/" />
     <link rel="icon" href="/assets/images/icon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
@@ -46,24 +47,193 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZJLP1KH1R"></script>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <base href="/">
-</head><body>
-<div class="container d-flex flex-column min-vh-100 min-vw-100">
-    <div class="d-flex flex-grow-1 justify-content-center align-items-center">
-        <div class="col-12 sm:col-10 md:col-8 lg:col-6 xl:col-5 2xl:col-4">
-            <div class="box card-header text-center">
-                <h5 style="color: #b30000;"><i class="bi bi-emoji-frown"></i> 404 Page Not Found</h5>
+    <style>
+        body.not-found-page {
+            --not-found-error: var(--bs-danger, #dc3545);
+            min-height: 100vh;
+            min-height: 100dvh;
+            background:
+                radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--not-found-error) 12%, transparent), transparent 58%),
+                var(--bs-bg-body);
+        }
+
+        .not-found-layout {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 28px 16px;
+        }
+
+        .not-found-card {
+            position: relative;
+            width: min(100%, 560px);
+            overflow: hidden;
+            padding: clamp(28px, 7vw, 56px);
+            border: 1px solid var(--surface-border);
+            border-radius: 24px;
+            background: var(--board-bc);
+            box-shadow: 0 24px 70px color-mix(in srgb, var(--not-found-error) 12%, transparent);
+            text-align: center;
+        }
+
+        .not-found-card::before {
+            position: absolute;
+            inset: 0 0 auto;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--not-found-error), transparent);
+            content: "";
+        }
+
+        .not-found-icon {
+            display: grid;
+            width: 68px;
+            height: 68px;
+            place-items: center;
+            margin: 0 auto 18px;
+            border: 1px solid color-mix(in srgb, var(--not-found-error) 26%, var(--surface-border));
+            border-radius: 20px;
+            background: color-mix(in srgb, var(--not-found-error) 12%, var(--board-bc));
+            color: var(--not-found-error);
+            font-size: 30px;
+        }
+
+        .not-found-code {
+            margin: 0;
+            padding: 0;
+            color: var(--not-found-error);
+            font-size: clamp(4rem, 15vw, 5.5rem);
+            font-weight: 800;
+            letter-spacing: .04em;
+            line-height: .95;
+            text-align: center;
+        }
+
+        .not-found-title {
+            margin: 14px 0 8px;
+            color: var(--textcolor);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+        }
+
+        .not-found-copy {
+            max-width: 38ch;
+            margin: 0 auto;
+            padding: 0;
+            color: var(--board-tc);
+            font-size: 1rem;
+            line-height: 1.65;
+            text-align: center;
+        }
+
+        .not-found-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 22px;
+            padding: 11px 20px;
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            background: var(--board-bc);
+            color: var(--textcolor);
+            font-weight: 600;
+        }
+
+        .not-found-home:hover {
+            border-color: var(--surface-border);
+            background: var(--board-bc);
+            color: var(--textcolor);
+        }
+
+        .not-found-home:focus-visible {
+            outline: 2px solid color-mix(in srgb, var(--textcolor) 45%, transparent);
+            outline-offset: 3px;
+        }
+
+        .not-found-redirect {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 26px;
+            padding: 11px 16px;
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            background: var(--board-bc);
+            color: var(--textcolor);
+            font-size: .92rem;
+        }
+
+        .not-found-home i,
+        .not-found-redirect i {
+            color: var(--textcolor);
+        }
+
+        #home-countdown {
+            color: var(--other);
+        }
+
+        #home-countdown {
+            min-width: 1.5ch;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .not-found-progress {
+            height: 4px;
+            margin-top: 22px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: var(--surface-border);
+        }
+
+        .not-found-progress span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--other);
+            transform-origin: left center;
+            animation: not-found-countdown 10s linear forwards;
+        }
+
+        @keyframes not-found-countdown {
+            to { transform: scaleX(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .not-found-progress span {
+                animation: none;
+                transform: scaleX(0);
+            }
+        }
+    </style>
+</head><body class="not-found-page">
+    <main class="not-found-layout">
+        <section class="not-found-card" aria-labelledby="not-found-title">
+            <div class="not-found-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
+            <p class="not-found-code" aria-hidden="true">404</p>
+            <h1 class="not-found-title" id="not-found-title">Looks like you're off the map</h1>
+            <p class="not-found-copy">The page you're looking for isn't here. We'll take you back to the GoDarda homepage shortly.</p>
+            <a class="not-found-home" href="/">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Go to homepage</span>
+            </a>
+            <div class="not-found-redirect" role="status" aria-live="polite">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Heading home in <strong id="home-countdown">10</strong> seconds</span>
             </div>
-            <div class="box card-footer">
-                <div style="color: var(--textcolor); font-weight: normal; text-align: center; margin-bottom: 1rem;">The page you are looking for doesn't exist. We apologize for the inconvenience. You can use the links below to navigate:</div>
-                <div class="text-center">
-                    <a href="https://godarda.in" class="btn-outline theme-secondary m-1"><i class="bi bi-house-door"></i> Home</a>
-                    <a href="https://godarda.in/learn" class="btn-outline theme-secondary m-1"><i class="bi-journal-code"></i> Learn</a>
-                    <a href="https://godarda.in/tools" class="btn-outline theme-secondary m-1"><i class="bi bi-tools"></i> Tools</a>
-                    <a href="https://godarda.in/about" class="btn-outline theme-secondary m-1"><i class="bi bi-info-circle"></i> About</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+            <div class="not-found-progress" aria-hidden="true"><span></span></div>
+        </section>
+    </main>
+    <script>
+        const countdownElement = document.getElementById('home-countdown');
+        let secondsRemaining = 10;
+        const countdownTimer = window.setInterval(() => {
+            secondsRemaining -= 1;
+            countdownElement.textContent = String(Math.max(secondsRemaining, 0));
+            if (secondsRemaining <= 0) window.clearInterval(countdownTimer);
+        }, 1000);
+    </script>
 </body>
 </html>

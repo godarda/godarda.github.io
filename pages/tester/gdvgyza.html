@@ -1,0 +1,19 @@
+---
+permalink: tester/gdvgyza
+title: Speaker Tone Test
+description: "Play a short, low-volume 165 Hz tone through your speaker."
+tester_page: true
+tester_script: tester/audio-mic.js
+---
+
+<section class="tester-app" data-tester-app="speaker-tone" aria-labelledby="speaker-tone-title">
+    <div class="tester-app-header">
+        <h2 id="speaker-tone-title">Speaker Tone Test</h2>
+        <p>This plays a short 165 Hz tone at low amplitude. It cannot guarantee that water or dust will be removed. Keep device volume low, do not use headphones, and stop if the sound is uncomfortable.</p>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="tone-start" type="button">Play 165 Hz tone</button>
+        <button class="btn-outline theme-secondary" id="tone-stop" type="button" disabled>Stop</button>
+    </div>
+    <p class="tester-status" id="tone-status" role="status" aria-live="polite">The tone runs for at most 5 seconds.</p>
+</section>

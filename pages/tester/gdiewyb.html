@@ -1,0 +1,24 @@
+---
+permalink: tester/gdiewyb
+title: Ping & Jitter Test
+description: "Measure response time and variation to the GoDarda website."
+tester_page: true
+tester_script: tester/device-network.js
+---
+
+<section class="tester-app" data-tester-app="network" aria-labelledby="network-title">
+    <div class="tester-app-header">
+        <h2 id="network-title">Ping &amp; Jitter Test</h2>
+        <p>Measures round-trip response time to a tiny GoDarda file only. This is not a general internet speed or bandwidth test.</p>
+    </div>
+    <div class="tester-stats-grid">
+        <div class="tester-stat"><span>Average response</span><output id="network-latency">—</output></div>
+        <div class="tester-stat"><span>Jitter</span><output id="network-jitter">—</output></div>
+        <div class="tester-stat"><span>Samples</span><output id="network-samples">0 / 8</output></div>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="network-start" type="button">Run 8 pings</button>
+        <button class="btn-outline theme-secondary" id="network-stop" type="button" disabled>Stop test</button>
+    </div>
+    <p class="tester-status" id="network-status" role="status" aria-live="polite">The test contacts only this site's own static endpoint.</p>
+</section>

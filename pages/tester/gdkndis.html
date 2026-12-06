@@ -1,0 +1,27 @@
+---
+permalink: tester/gdkndis
+title: Bubble Level
+description: "Use supported device tilt sensors to check if a surface is level."
+tester_page: true
+tester_script: tester/device-network.js
+---
+
+<section class="tester-app" data-tester-app="bubble-level" aria-labelledby="bubble-level-title">
+    <div class="tester-app-header">
+        <h2 id="bubble-level-title">Bubble Level</h2>
+        <p>Place your phone flat on a surface and allow orientation access. Sensor readings vary by device and are for a quick check, not precision measurement.</p>
+    </div>
+    <div class="bubble-level" id="bubble-level" role="img" aria-label="Bubble level; sensor not started">
+        <span class="bubble-level-crosshair" aria-hidden="true"></span>
+        <span class="bubble-level-bubble" id="bubble-level-bubble" aria-hidden="true"></span>
+    </div>
+    <div class="tester-stats-grid">
+        <div class="tester-stat"><span>Left / right</span><output id="level-roll">—</output></div>
+        <div class="tester-stat"><span>Front / back</span><output id="level-pitch">—</output></div>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="level-start" type="button">Enable tilt sensor</button>
+        <button class="btn-outline theme-secondary" id="level-stop" type="button" disabled>Stop</button>
+    </div>
+    <p class="tester-status" id="level-status" role="status" aria-live="polite">Tilt sensor access is requested only after you start the test.</p>
+</section>

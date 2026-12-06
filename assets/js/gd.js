@@ -143,18 +143,14 @@ $(() => {
 
     // Toggle left sidebar visibility
     $('[data-bs-toggle="leftsidebar"]').on('click', () => {
-        $('.rightsidebar-collapse').removeClass('open');
         $('.leftsidebar-collapse').toggleClass('open');
     });
-    // Toggle right sidebar visibility
-    $('[data-bs-toggle="rightsidebar"]').on('click', () => {
+    $('#rsidebar').on('click', () => {
         $('.leftsidebar-collapse').removeClass('open');
-        $('.rightsidebar-collapse').toggleClass('open');
     });
     // Collapse all sidebars
     $('[data-bs-toggle="collapseall"]').on('click', () => {
         $('.leftsidebar-collapse').removeClass('open');
-        $('.rightsidebar-collapse').removeClass('open');
     });
     // Prevent dragging of anchor tags
     $('html').on('dragstart', 'a', () => false);
@@ -193,7 +189,22 @@ $(() => {
     }
 
     const $leftSidebar = $('.leftsidebar-collapse');
-    const $rightSidebar = $('.rightsidebar-collapse');
+    const mobileNavToggle = document.getElementById('rsidebar');
+    const mobileNavMenu = document.getElementById('mobile-rightsidebar');
+    if (mobileNavMenu && window.MutationObserver) {
+        const addMobileBackIcons = () => {
+            mobileNavMenu.querySelectorAll('.menu-back .menu-item:not([data-back-icon])').forEach((button) => {
+                const icon = document.createElement('i');
+                icon.className = 'menu-item-icon bi bi-arrow-left';
+                icon.setAttribute('aria-hidden', 'true');
+                button.setAttribute('data-back-icon', '');
+                button.prepend(icon);
+            });
+        };
+        const backButtonIconObserver = new MutationObserver(addMobileBackIcons);
+        backButtonIconObserver.observe(mobileNavMenu, { childList: true, subtree: true });
+    }
+
     const staticBackdrop = document.getElementById('staticBackdrop');
     const $globalPill = $("#global-action-pill");
     const $pillShare = $("#pill-share-button");
@@ -260,7 +271,10 @@ $(() => {
 
                 // Auto-close sidebars on scroll
                 if ($leftSidebar.hasClass('open')) $leftSidebar.removeClass('open');
-                if ($rightSidebar.hasClass('open')) $rightSidebar.removeClass('open');
+                if (mobileNavToggle && window.bootstrap && window.bootstrap.Menu) {
+                    const mobileNavMenu = window.bootstrap.Menu.getInstance(mobileNavToggle);
+                    if (mobileNavMenu) mobileNavMenu.hide();
+                }
 
                 ticking = false;
             });
@@ -281,23 +295,27 @@ $(() => {
             $appThemeRadios.filter(`[data-bs-theme-value="${theme}"]`).prop('checked', true);
         }
 
-        const $themeSwitcher = $('#bd-theme');
-        if (!$themeSwitcher.length) {
+        const $themeSwitchers = $('[data-theme-switcher]');
+        if (!$themeSwitchers.length) {
             return;
         }
 
-        const $themeSwitcherText = $('#bd-theme-text');
-        const $activeThemeIcon = $('#bd-theme-icon');
         const $btnToActive = $(`[data-bs-theme-value="${theme}"]`);
-        const svgOfActiveBtn = $btnToActive.find('i').attr('class');
+        const iconClass = $btnToActive.first().find('i').attr('class');
+        const themeIconClass = iconClass.replace(/(^|\s)menu-item-icon(?=\s|$)/, '').trim();
         $('[data-bs-theme-value]').removeClass('active').attr('aria-pressed', 'false');
         $btnToActive.addClass('active').attr('aria-pressed', 'true');
-        $activeThemeIcon.attr('class', svgOfActiveBtn.replace(/\s+me-3\b/, ''));
-        const themeSwitcherLabel = `${$themeSwitcherText.text()} (${$btnToActive.data('bs-theme-value')})`;
-        $themeSwitcher.attr('aria-label', themeSwitcherLabel);
+        $themeSwitchers.each(function () {
+            const $themeSwitcher = $(this);
+            const $icon = $themeSwitcher.find('.theme-switcher-icon');
+            const menuItemIcon = $icon.hasClass('menu-item-icon') ? 'menu-item-icon ' : '';
+            const themeName = $themeSwitcher.find('.theme-switcher-text').text().trim();
+            $icon.attr('class', `${menuItemIcon}${themeIconClass}`);
+            $themeSwitcher.attr('aria-label', `${themeName} (${theme})`);
+        });
 
         if (focus) {
-            $themeSwitcher.focus();
+            $themeSwitchers.filter(':visible').first().trigger('focus');
         }
     };
 
@@ -331,13 +349,19 @@ $(() => {
         syncStoredTheme();
     });
 
-    // Handle theme switching from the dropdown menu
-    $('.menu [data-bs-theme-value]').on('click', (event) => {
+    // Handle theme switching from the Bootstrap menu.
+    $('.theme-menu [data-bs-theme-value]').on('click', (event) => {
         event.preventDefault();
         const theme = $(event.currentTarget).data('bs-theme-value');
         setStoredTheme(theme);
         setTheme(theme);
         showActiveTheme(theme, true);
+
+        const mobileNavToggle = document.getElementById('rsidebar');
+        if ($(event.currentTarget).closest('#mobile-rightsidebar').length && mobileNavToggle && window.bootstrap && window.bootstrap.Menu) {
+            const mobileNavMenu = window.bootstrap.Menu.getInstance(mobileNavToggle);
+            if (mobileNavMenu) mobileNavMenu.hide();
+        }
     });
 
     // Handle theme switching from the radio buttons in the app footer

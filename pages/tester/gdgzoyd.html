@@ -1,0 +1,24 @@
+---
+permalink: tester/gdgzoyd
+title: Mic Loopback & Volume Meter
+description: "Check microphone input and record a local five-second sample."
+tester_page: true
+tester_script: tester/audio-mic.js
+---
+
+<section class="tester-app" data-tester-app="microphone" aria-labelledby="microphone-title">
+    <div class="tester-app-header">
+        <h2 id="microphone-title">Mic Loopback &amp; Volume Meter</h2>
+        <p>Your microphone is used only after you grant permission. The five-second recording stays in this browser tab and is not uploaded.</p>
+    </div>
+    <div class="tester-meter" role="meter" aria-label="Microphone input level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="mic-meter-fill"></span>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="mic-start" type="button">Enable microphone</button>
+        <button class="btn-outline theme-secondary" id="mic-record" type="button" disabled>Record 5 seconds</button>
+        <button class="btn-outline theme-secondary" id="mic-stop" type="button" disabled>Stop microphone</button>
+    </div>
+    <audio class="tester-audio-playback" id="mic-playback" controls hidden></audio>
+    <p class="tester-status" id="mic-status" role="status" aria-live="polite">Allow microphone access when prompted to begin.</p>
+</section>

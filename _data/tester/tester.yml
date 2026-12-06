@@ -1,0 +1,48 @@
+- title: Dead Pixel Checker
+  url: /tester/gdkowvz
+  description: Show full-screen colors to inspect for stuck or dead pixels.
+  icon: bi-palette
+- title: Screen Refresh Rate Test
+  url: /tester/gdbzvwc
+  description: Estimate the display frame rate using live animation frames.
+  icon: bi-speedometer2
+- title: Touchscreen Dead-Zone Test
+  url: /tester/gdusaww
+  description: Paint across a grid to spot missed touchscreen areas.
+  icon: bi-hand-index
+- title: Left / Right Speaker Test
+  url: /tester/gdpygyb
+  description: Play a quiet chime through each stereo channel.
+  icon: bi-headphones
+- title: Speaker Tone Test
+  url: /tester/gdvgyza
+  description: Play a short, low-volume 165 Hz speaker tone.
+  icon: bi-volume-down
+- title: Mic Loopback & Volume Meter
+  url: /tester/gdgzoyd
+  description: View your microphone level and record a local five-second sample.
+  icon: bi-mic
+- title: Keyboard Key Tester
+  url: /tester/gdakvwr
+  description: Light up keys as you press them.
+  icon: bi-keyboard
+- title: Mouse Double-Click & Scroll Test
+  url: /tester/gdzxiwk
+  description: Check click timing and wheel or trackpad scrolling.
+  icon: bi-mouse
+- title: Vibration Meter
+  url: /tester/gdxebdi
+  description: View live motion readings from your device accelerometer.
+  icon: bi-activity
+- title: Bubble Level
+  url: /tester/gdkndis
+  description: Use device tilt sensors to check whether a surface is level.
+  icon: bi-circle
+- title: Webcam & Framing Check
+  url: /tester/gdkwvpg
+  description: Preview your camera and inspect its resolution and frame rate.
+  icon: bi-camera-video
+- title: Ping & Jitter Test
+  url: /tester/gdiewyb
+  description: Measure response time and jitter to the GoDarda site.
+  icon: bi-wifi

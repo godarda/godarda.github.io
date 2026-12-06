@@ -40,6 +40,8 @@
         if (!$input.length) return; // Exit if the search input is not found.
 
         const $inputContainer = $('#GDS_input-' + containerId);
+        const $searchPageContainer = $('.search-page-container');
+        const isHomeSearch = $('body').hasClass('home-page');
         const $closeIcon = $('#close_icon');
         // Fallback to the generic 'search' container if a context-specific one isn't present.
         const $resultsContainer = $container;
@@ -81,7 +83,7 @@
          * 4. Dynamically sizes the results container to fit within the viewport (90% height).
          */
         const updateSearchPosition = (isResize = false) => {
-            const isSearchActive = $input.val().length > 0;
+            const isSearchActive = $input.val().length > 0 || (isHomeSearch && document.activeElement === $input[0]);
             if (isSearchActive) {
                 // Calculate top offset based on navbar height to position just below it.
                 const navHeight = ($navbar.outerHeight() || 0) + 10;
@@ -97,8 +99,8 @@
                 }
 
                 const rect = $stickyPlaceholder[0].getBoundingClientRect();
-                const targetWidth = rect.width;
-                const targetLeft = rect.left;
+                const targetWidth = isHomeSearch ? Math.min(640, window.innerWidth - 32) : rect.width;
+                const targetLeft = isHomeSearch ? (window.innerWidth - targetWidth) / 2 : rect.left;
                 const topPos = navHeight;
 
                 // Promote input container to fixed position.
@@ -495,6 +497,8 @@
             if (qtrim.length === 0) {
                 $container.hide();
                 $matchCount.hide();
+                $matchCount.removeClass('search-empty');
+                $searchPageContainer.removeClass('search-no-results');
                 return;
             }
 
@@ -520,6 +524,7 @@
                 // Batch the DOM update using requestAnimationFrame for smoother rendering.
                 window.requestAnimationFrame(() => {
                     if (totalMatches > 0) {
+                        $searchPageContainer.removeClass('search-no-results');
                         $container.css({'position': 'fixed', 'z-index': '1050'});
                         $container.html(html).show();
 
@@ -529,15 +534,24 @@
 
                         // Update the match count display.
                         if ($matchCount.length) {
+                            $matchCount.removeClass('search-empty');
                             $matchCount.text(Math.min(25, totalMatches) + ' of ' + totalMatches + (totalMatches === 1 ? ' result' : ' results'));
-                            $matchCount[0].style.color = '';
+                            $matchCount[0].style.removeProperty('color');
                             $matchCount.show();
                         }
                     } else {
+                        $searchPageContainer.addClass('search-no-results');
                         $container.empty().hide();
                         if ($matchCount.length) {
-                            $matchCount.text('No results found');
-                            $matchCount[0].style.setProperty('color', '#e63636', 'important');
+                            $matchCount.addClass('search-empty');
+                            $matchCount[0].style.removeProperty('color');
+                            $matchCount.html(
+                                '<div class="search-empty-card" role="status" aria-live="polite">' +
+                                    '<span class="search-empty-icon" aria-hidden="true"><i class="bi bi-search"></i></span>' +
+                                    '<strong>No results found</strong>' +
+                                    '<p>Try a different search term, or choose one of the hints above.</p>' +
+                                '</div>'
+                            );
                             $matchCount.show();
                         }
                     }
@@ -556,7 +570,7 @@
                 event.preventDefault();
                 $input.focus();
             }
-            if (event.key === 'Escape' && $input.val().length > 0) {
+            if (event.key === 'Escape' && ($input.val().length > 0 || (isHomeSearch && $inputContainer.hasClass('search-elevated')))) {
                 window.clear_input();
             }
         });
@@ -577,8 +591,23 @@
         });
 
         // Pre-fetch search data when the user focuses on the input, anticipating a search.
+        let pointerSearchPending = false;
+
+        $input.on('pointerdown', () => {
+            pointerSearchPending = true;
+        });
+
+        $input.on('pointerup pointercancel', () => {
+            pointerSearchPending = false;
+        });
+
         $input.on('focus', () => {
             loadItemsIfNeeded();
+            if (isHomeSearch && !pointerSearchPending) window.display_results();
+        });
+
+        $input.on('click', () => {
+            if (isHomeSearch) window.display_results();
         });
 
         // --------------------------------------------------------------------------
@@ -795,7 +824,7 @@
                             if (categoryItems.length > 0) itemsToProcess = categoryItems;
                         }
                         itemsToProcess.forEach(item => {
-                            const words = item.title.match(/[a-zA-Z0-9+.#-]+/g) || [];
+                            const words = String(item.title ?? '').match(/[a-zA-Z0-9+.#-]+/g) || [];
                             words.forEach(word => {
                                 const firstChar = word.charAt(0);
                                 if (word.length > 2 && word.length <= 15 && isNaN(word) && firstChar >= 'A' && firstChar <= 'Z') {
@@ -868,7 +897,7 @@
          */
         window.display_results = (mode) => {
             const val = $input.val();
-            const shouldShow = val.length > 0;
+            const shouldShow = val.length > 0 || (isHomeSearch && document.activeElement === $input[0]);
             const isSearchActive = $inputContainer.hasClass('search-elevated');
 
             if (window.AndroidInterface && window.AndroidInterface.onSearchStateChanged) {

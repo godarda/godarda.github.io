@@ -23,9 +23,15 @@
     {%- if page.games_page -%}
     <link rel="stylesheet" href="{{ '/assets/css/games.css' | relative_url }}">
     {%- endif -%}
+    {%- if page.tester_page -%}
+    <link rel="stylesheet" href="{{ '/assets/css/tester.css' | relative_url }}">
+    {%- endif -%}
     {%- if page.game_script -%}
     <script defer src="{{ '/assets/js/games/touch-controls.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/' | append: page.game_script | relative_url }}"></script>
+    {%- endif -%}
+    {%- if page.tester_script -%}
+    <script defer src="{{ '/assets/js/' | append: page.tester_script | relative_url }}"></script>
     {%- endif -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +80,10 @@
 {%- assign path = page.url | split: '/' -%}
 {%- assign is_game_detail_page = false -%}
 {%- if path[1] == 'games' and path[2] != nil -%}{%- assign is_game_detail_page = true -%}{%- endif -%}
+{%- assign is_tester_index = false -%}
+{%- if path[1] == 'tester' and path[2] == nil -%}{%- assign is_tester_index = true -%}{%- endif -%}
+{%- assign is_tester_detail_page = false -%}
+{%- if path[1] == 'tester' and path[2] != nil -%}{%- assign is_tester_detail_page = true -%}{%- endif -%}
 {%- if path[1] == nil -%}{%- assign home = true -%}{%- endif -%}
 {%- assign is_learn_topic_page = false -%}
 {%- if page.path contains 'pages/learn/' and path[1] != 'learn' and path[2] == nil -%}
@@ -124,10 +134,6 @@
     {%- endfor -%}
 {%- endif -%}
 
-{%- if seg_key == 'games' and path[2] != nil -%}
-    {%- assign child = page.title -%}
-{%- endif -%}
-
 {%- unless parent -%}
     {%- if seg_key == '' -%}
         {%- assign parent = ' GoDarda' -%}
@@ -136,6 +142,9 @@
     {%- endif -%}
 {%- endunless -%}
 
+{%- assign breadcrumb_parent = parent -%}
+{%- if path[1] == 'tester' -%}{%- assign breadcrumb_parent = 'Testers' -%}{%- endif -%}
+
 {%- assign category_urls = site.data.gd.segments | map: "url" -%}
 {%- assign category_class = "" -%}
 {%- if category_urls contains path[1] -%}
@@ -143,23 +152,27 @@
 {%- endif -%}
 {%- assign body_class = category_class -%}
 {%- if path[1] == 'games' -%}{%- assign body_class = 'games-page' -%}{%- endif -%}
+{%- if path[1] == 'tester' -%}{%- assign body_class = 'category-page category-tester tester-page' -%}{%- endif -%}
+{%- if home -%}{%- assign body_class = 'home-page' -%}{%- endif -%}
 <body class="{{ body_class }}">
 {%- assign main_pages = "settings,shubhamrdarda,testapp,learn,tools" | split: ',' -%}
-{%- if home or main_pages contains path[1] -%}{%- assign is_sidebar_page = false -%}
+{%- assign is_games_index = false -%}
+{%- if path[1] == 'games' and path[2] == nil -%}{%- assign is_games_index = true -%}{%- endif -%}
+{%- if home or main_pages contains path[1] or is_games_index or is_tester_index -%}{%- assign is_sidebar_page = false -%}
 {%- else -%}{%- assign is_sidebar_page = true -%}{%- endif -%}
 
-<nav class="navbar lg:navbar-expand fixed-top{% if is_sidebar_page or path[1] == 'learn' or path[1] == 'tools' or path[1] == 'games' or path[1] == 'settings' %} navbar-jumbotron{% endif %}">
+<nav class="navbar lg:navbar-expand fixed-top{% if is_sidebar_page or path[1] == 'learn' or path[1] == 'tools' or path[1] == 'games' or path[1] == 'tester' or path[1] == 'settings' %} navbar-jumbotron{% endif %}">
     <div class="container-fluid">
         {%- unless is_sidebar_page -%}
         <div class="navbar-brand" style="margin-left: 0px;">
-            <a {% unless home %}href="{{ site.url }}"{% endunless %}><img id="logo" alt="Logo" width="30" height="30" src="{{ site.icon | relative_url }}"></a>
+            <a {% unless home %}href="{{ '/' | relative_url }}"{% endunless %}><img id="logo" alt="Logo" width="30" height="30" src="{{ site.icon | relative_url }}"></a>
             <a id="fc-{{ path[1] }}"> {%- if path[1] != nil %}<i class="bi bi-chevron-compact-right"></i>{%- endif -%} {{ parent }} </a>
         </div>
         {%- else -%}
         <div id="navbar-brand" class="navbar-brand">
-            <a href="{{ site.url }}" aria-label="{{ site.title }}"><img id="logo" alt="{{ site.title }} Logo" width="30" height="30" src="{{ site.icon | relative_url }}"></a>
-            <a id="fc-{{ path[1] }}" href="{{ path[1] }}"><i class="bi bi-chevron-compact-right"></i> {{ parent }} <i class="bi bi-chevron-compact-right"></i></a>
-            {%- if path[2] != nil -%}
+            <a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}"><img id="logo" alt="{{ site.title }} Logo" width="30" height="30" src="{{ site.icon | relative_url }}"></a>
+            <a id="fc-{{ path[1] }}" href="{{ path[1] }}"><i class="bi bi-chevron-compact-right"></i> {{ breadcrumb_parent }} <i class="bi bi-chevron-compact-right"></i></a>
+            {%- if path[2] != nil and path[1] != 'games' and path[1] != 'tester' -%}
                 <a id="fc-{{ path[1] }}" href="{{ path[1] }}/{{ path[2] }}" class="d-inline-flex align-items-center"><span class="d-inline-block text-truncate" style="max-width: 20ch;">{{ child }}</span><i class="bi bi-chevron-compact-right ms-1"></i></a>
             {%- endif -%}
         </div>
@@ -175,6 +188,13 @@
                     {%- assign active_game = "" -%}
                     {%- if path[2] == game_url_parts[2] -%}{%- assign active_game = "sidebar-item-active" -%}{%- endif -%}
                     <a class="nav-link {{ active_game }} games" href="{{ game.url | relative_url }}">{{ game.title | escape }}</a>
+                {%- endfor -%}
+            {%- elsif path[1] == 'tester' -%}
+                <a class="nav-link{% if is_tester_index %} sidebar-item-active{% endif %} tester" href="{{ '/tester/' | relative_url }}">Tester</a>
+                {%- for tester in site.data.tester.tester -%}
+                    {%- assign active_app = "" -%}
+                    {%- if page.url == tester.url -%}{%- assign active_app = "sidebar-item-active" -%}{%- endif -%}
+                    <a class="nav-link {{ active_app }} tester" href="{{ tester.url | relative_url }}">{{ tester.title | escape }}</a>
                 {%- endfor -%}
             {%- else -%}
                 {%- assign root_title = seg_obj.title | default: segment -%}
@@ -194,31 +214,64 @@
         {%- endunless -%}
 
         <a id="settings" href="settings" style="display: none; font-size: 20px;" class="ms-auto bi bi-gear{% if path[1] == 'settings' %} active{% endif %}"></a>
-        <button id="rsidebar" class="ms-auto navbar-toggler p-0" type="button" data-bs-toggle="rightsidebar" data-bs-target="#rightsidebar" aria-label="Site navigation" style="display: none;"><span class="navbar-toggler-icon"></span></button>
+        <button id="rsidebar" class="ms-auto navbar-toggler p-0" type="button" data-bs-toggle="menu" data-bs-auto-close="true" data-bs-placement="bottom-end" data-bs-offset="0,13" data-bs-strategy="fixed" data-bs-submenu-trigger="both" aria-controls="mobile-rightsidebar" aria-expanded="false" aria-label="Site navigation" style="display: none;"><span class="navbar-toggler-icon"></span></button>
+        <div id="mobile-rightsidebar" class="menu mobile-nav-menu" aria-labelledby="rsidebar">
+            {%- unless home -%}
+            <a class="menu-item" href="{{ '/' | relative_url }}"><i class="menu-item-icon bi bi-house-heart" aria-hidden="true"></i>Home</a>
+            <div class="submenu">
+                <button class="menu-item" id="mobile-paths" type="button" aria-expanded="false" aria-controls="mobile-paths-menu">
+                    <i class="menu-item-icon bi bi-grid" aria-hidden="true"></i>Paths
+                </button>
+                <div class="menu paths-menu" id="mobile-paths-menu" aria-labelledby="mobile-paths">
+                    <a class="menu-item{% if path[1] == 'learn' %} active{% endif %}" href="learn"{% if path[1] == 'learn' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-journal-code" aria-hidden="true"></i>Learn</a>
+                    <a class="menu-item{% if path[1] == 'tools' %} active{% endif %}" href="tools"{% if path[1] == 'tools' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-tools" aria-hidden="true"></i>Tools</a>
+                    <a class="menu-item{% if path[1] == 'games' %} active{% endif %}" href="games"{% if path[1] == 'games' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-controller" aria-hidden="true"></i>Games</a>
+                    <a class="menu-item{% if path[1] == 'tester' %} active{% endif %}" href="tester"{% if path[1] == 'tester' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-display" aria-hidden="true"></i>Tester</a>
+                </div>
+            </div>
+            {%- endunless -%}
+            <div class="submenu">
+                <button class="menu-item" id="mobile-bd-theme" type="button" data-theme-switcher aria-label="Theme" aria-expanded="false" aria-controls="mobile-bd-theme-menu">
+                    <i class="menu-item-icon bi bi-moon-stars theme-switcher-icon" aria-hidden="true"></i><span class="theme-switcher-text">Theme</span>
+                </button>
+                <div class="menu theme-menu" id="mobile-bd-theme-menu" aria-labelledby="mobile-bd-theme">
+                    <button type="button" class="menu-item theme-menu-option" data-bs-theme-value="auto" aria-pressed="false"><i class="menu-item-icon bi bi-circle-half" aria-hidden="true"></i>System Default</button>
+                    <button type="button" class="menu-item theme-menu-option" data-bs-theme-value="dark" aria-pressed="false"><i class="menu-item-icon bi bi-moon-stars" aria-hidden="true"></i>Dark</button>
+                    <button type="button" class="menu-item theme-menu-option active" data-bs-theme-value="light" aria-pressed="true"><i class="menu-item-icon bi bi-sun" aria-hidden="true"></i>Light</button>
+                </div>
+            </div>
+            <a class="menu-item" href="about"><i class="menu-item-icon bi bi-info-circle" aria-hidden="true"></i>About</a>
+        </div>
         <div id="rightsidebar" class="rightsidebar-collapse justify-content-end">
             <ul class="navbar-nav">
-                {%- if path[1] != nil -%}
-                <li class="nav-item"><a class="nav-link" href="{{ site.url }}"><i class="navsvg bi bi-house-heart"></i> Home</a></li>
-                {%- endif -%}
-                {%- if path[1] != "learn" -%}
-                <li class="nav-item"><a class="nav-link" href="learn"><i class="navsvg bi-journal-code"></i> Learn</a></li>
-                {%- endif -%}
-                {%- if path[1] != "tools" -%}
-                <li class="nav-item"><a class="nav-link" href="tools"><i class="navsvg bi bi-tools"></i> Tools</a></li>
-                {%- endif -%}
-                {%- if path[1] != "games" -%}
-                <li class="nav-item"><a class="nav-link" href="games"><i class="navsvg bi bi-controller"></i> Games</a></li>
-                {%- endif -%}
-                {%- if path[1] != "about" -%}
-                <li class="nav-item"><a class="nav-link" href="about"><i class="navsvg bi bi-info-circle"></i> About</a></li>
-                {%- endif -%}
+                {%- unless home -%}
                 <li class="nav-item">
-                    <a class="nav-link" id="bd-theme" href="#" role="button" aria-expanded="false" aria-controls="bd-theme-menu" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-offset="0,10" aria-label="theme (dark)"><i class="bi bi-moon-stars" id="bd-theme-icon"></i><span id="bd-theme-text">Theme</span><i class="bi bi-chevron-down ms-1 theme-menu-indicator" aria-hidden="true"></i></a>
-                    <div class="menu" id="bd-theme-menu" aria-labelledby="bd-theme">
-                        <button type="button" class="menu-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false"><i class="bi bi-circle-half me-3"></i>System Default</button>
-                        <button type="button" class="menu-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false"><i class="bi bi-moon-stars me-3"></i>Dark</button>
-                        <button type="button" class="menu-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="true"><i class="bi bi-sun me-3"></i>Light</button>
+                    <a class="nav-link" href="{{ '/' | relative_url }}"><i class="navsvg bi bi-house-heart" aria-hidden="true"></i><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="paths" type="button" aria-expanded="false" aria-controls="paths-menu" data-bs-toggle="menu" data-bs-auto-close="true" data-bs-placement="bottom-end" data-bs-offset="0,12">
+                        <i class="navsvg bi bi-grid" aria-hidden="true"></i><span>Paths</span><i class="bi bi-chevron-down theme-menu-indicator" aria-hidden="true"></i>
+                    </button>
+                    <div class="menu paths-menu" id="paths-menu" aria-labelledby="paths">
+                        <a class="menu-item{% if path[1] == 'learn' %} active{% endif %}" href="learn"{% if path[1] == 'learn' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-journal-code" aria-hidden="true"></i>Learn</a>
+                        <a class="menu-item{% if path[1] == 'tools' %} active{% endif %}" href="tools"{% if path[1] == 'tools' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-tools" aria-hidden="true"></i>Tools</a>
+                        <a class="menu-item{% if path[1] == 'games' %} active{% endif %}" href="games"{% if path[1] == 'games' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-controller" aria-hidden="true"></i>Games</a>
+                        <a class="menu-item{% if path[1] == 'tester' %} active{% endif %}" href="tester"{% if path[1] == 'tester' %} aria-current="page"{% endif %}><i class="menu-item-icon bi bi-display" aria-hidden="true"></i>Tester</a>
                     </div>
+                </li>
+                {%- endunless -%}
+                <li class="nav-item">
+                    <button class="nav-link" id="bd-theme" type="button" data-theme-switcher aria-expanded="false" aria-controls="bd-theme-menu" data-bs-toggle="menu" data-bs-auto-close="true" data-bs-placement="bottom-end" data-bs-offset="0,12" aria-label="Theme">
+                        <i class="bi bi-moon-stars theme-switcher-icon" aria-hidden="true"></i><span class="theme-switcher-text">Theme</span><i class="bi bi-chevron-down theme-menu-indicator" aria-hidden="true"></i>
+                    </button>
+                    <div class="menu theme-menu" id="bd-theme-menu" aria-labelledby="bd-theme">
+                        <button type="button" class="menu-item theme-menu-option" data-bs-theme-value="auto" aria-pressed="false"><i class="menu-item-icon bi bi-circle-half" aria-hidden="true"></i>System Default</button>
+                        <button type="button" class="menu-item theme-menu-option" data-bs-theme-value="dark" aria-pressed="false"><i class="menu-item-icon bi bi-moon-stars" aria-hidden="true"></i>Dark</button>
+                        <button type="button" class="menu-item theme-menu-option active" data-bs-theme-value="light" aria-pressed="true"><i class="menu-item-icon bi bi-sun" aria-hidden="true"></i>Light</button>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about"{% if path[1] == 'about' %} aria-current="page"{% endif %}><i class="navsvg bi bi-info-circle" aria-hidden="true"></i><span>About</span></a>
                 </li>
             </ul>
         </div>
@@ -226,16 +279,13 @@
 </nav>
 
 <div data-bs-toggle="collapseall" class="d-flex flex-column flex-grow-1">
-    {%- if home -%}
-        {%- include search.html -%}
-    {%- endif -%}
     {%- unless is_sidebar_page -%}
     {%- unless is_game_detail_page -%}
-    {%- if path[1] == "learn" or path[1] == "tools" or path[1] == "games" or path[1] == "settings" -%}
-    <div class="jumbotron text-center{% if path[1] == 'games' or path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
+    {%- if path[1] == "learn" or path[1] == "tools" or path[1] == "games" or path[1] == "tester" or path[1] == "settings" -%}
+    <div class="jumbotron text-center{% if path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
         <h3>{{ site.title }}</h3>
         <h6 id="fc-{{ path[1] }}" style="padding-bottom: 5px;">{{ segment }}</h6>
-        {%- if path[2] == nil and path[1] != "settings" and path[1] != "games" -%}{%- include search.html -%}{%- endif -%}
+        {%- if path[2] == nil and path[1] != "settings" -%}{%- include search.html -%}{%- endif -%}
     </div>
     {%- endif -%}
     {%- endunless -%}
@@ -243,12 +293,12 @@
 
     {%- else -%}
     {%- unless is_game_detail_page -%}
-    <div class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 jumbotron text-center{% if path[1] == 'games' or path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
+    <div class="col-12 sm:col-12 md:col-9 lg:col-9 xl:col-10 2xl:col-10 sm:ms-auto md:px-7 jumbotron text-center{% if path[2] != nil or path[1] == 'settings' %} jumbotron-no-search{% endif %}">
         <h3>{{ site.title }}</h3>
         {%- assign tool_urls = site.data.tools.tools.segments | map: "url" -%}
-        {%- if tool_urls contains path[1] -%}<h6 id="fc-{{ path[1] }}">{{ page.title }}</h6>
+        {%- if tool_urls contains path[1] or path[1] == "tester" -%}<h6 id="fc-{{ path[1] }}">{{ page.title }}</h6>
         {%- else -%}<h6 id="fc-{{ path[1] }}" style="padding-bottom: 5px;">{{ segment }}</h6>{%- endif -%}
-        {%- if path[2] == nil and path[1] != "settings" and path[1] != "games" -%}{%- include search.html -%}{%- endif -%}
+        {%- if path[2] == nil and path[1] != "settings" -%}{%- include search.html -%}{%- endif -%}
     </div>
     {%- endunless -%}
 
@@ -280,7 +330,7 @@
                 {%- endif -%}
             {%- endif -%}{%- endif -%}{%- endfor -%}
             {%- if path[1] != nil and path[1] != "about" -%}
-                {%- unless is_game_detail_page -%}
+                {%- unless is_game_detail_page or is_tester_detail_page -%}
                 {%- include comments.html -%}
                 {%- endunless -%}
                 {% include pagination.html %}

@@ -1,4 +1,44 @@
 ---
 title: GoDarda
-description: Unlock your potential with GoDarda. A modern platform to explore the world of technology, from programming languages and algorithms to developer tools and data science. Search for instant solutions, learn core concepts, and build what's next.
+description: Explore programming guides, browser games, and practical online tools on GoDarda.
 ---
+
+<div class="home-landing home-minimal">
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+            <p class="home-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Fuel your mind with GoDarda</p>
+            <h1 id="home-title">Learn. Play.<br><span>Explore.</span></h1>
+            <p class="home-intro">Build a skill, play a quick game, test your device, or find a handy tool. What sounds good?</p>
+            <section class="home-search" aria-label="Search GoDarda">
+                {% include search.html compact=true placeholder="Search guides, games, testers, and tools" %}
+            </section>
+        </div>
+
+        <aside class="home-showcase" aria-label="Choose what to explore">
+            <div class="home-showcase-heading">
+                <span>Your next step</span>
+                <h2>Pick a path</h2>
+            </div>
+            <a class="home-path" href="{{ '/learn/' | relative_url }}">
+                <span class="home-path-icon" aria-hidden="true"><i class="bi bi-journal-code"></i></span>
+                <span class="home-path-copy"><strong>Learn</strong><small>Programming guides &amp; concepts</small></span>
+                <i class="bi bi-arrow-up-right home-path-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="home-path" href="{{ '/tools/' | relative_url }}">
+                <span class="home-path-icon" aria-hidden="true"><i class="bi bi-tools"></i></span>
+                <span class="home-path-copy"><strong>Tools</strong><small>Handy helpers for everyday tasks</small></span>
+                <i class="bi bi-arrow-up-right home-path-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="home-path" href="{{ '/games/' | relative_url }}">
+                <span class="home-path-icon" aria-hidden="true"><i class="bi bi-controller"></i></span>
+                <span class="home-path-copy"><strong>Games</strong><small>Quick games, right in your browser</small></span>
+                <i class="bi bi-arrow-up-right home-path-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="home-path" href="{{ '/tester/' | relative_url }}">
+                <span class="home-path-icon" aria-hidden="true"><i class="bi bi-display"></i></span>
+                <span class="home-path-copy"><strong>Tester</strong><small>Check your screen, audio, and devices</small></span>
+                <i class="bi bi-arrow-up-right home-path-arrow" aria-hidden="true"></i>
+            </a>
+        </aside>
+    </section>
+</div>

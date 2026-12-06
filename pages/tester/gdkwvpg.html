@@ -1,0 +1,24 @@
+---
+permalink: tester/gdkwvpg
+title: Webcam & Framing Check
+description: "Preview camera framing and inspect its reported resolution and frame rate."
+tester_page: true
+tester_script: tester/device-network.js
+---
+
+<section class="tester-app" data-tester-app="webcam" aria-labelledby="webcam-title">
+    <div class="tester-app-header">
+        <h2 id="webcam-title">Webcam &amp; Framing Check</h2>
+        <p>Camera preview stays in this browser. The video is not recorded or uploaded. Start the camera only when you are ready, and stop it when finished.</p>
+    </div>
+    <video class="webcam-preview" id="webcam-preview" autoplay muted playsinline hidden></video>
+    <div class="tester-stats-grid">
+        <div class="tester-stat"><span>Resolution</span><output id="webcam-resolution">—</output></div>
+        <div class="tester-stat"><span>Frame rate</span><output id="webcam-fps">—</output></div>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="webcam-start" type="button">Start camera</button>
+        <button class="btn-outline theme-secondary" id="webcam-stop" type="button" disabled>Stop camera</button>
+    </div>
+    <p class="tester-status" id="webcam-status" role="status" aria-live="polite">Camera access is requested only after you start the test.</p>
+</section>

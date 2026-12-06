@@ -157,12 +157,15 @@ a.wvnav-item.wvnav-item-active>i {
     {% assign f_learn="wvnav-item-active" %}
 {% elsif path[1] == "games" %}
     {% assign f_games="wvnav-item-active" %}
+{% elsif path[1] == "tester" %}
+    {% assign f_tester="wvnav-item-active" %}
 {% endif %}
 <div class="wvnav">
     <a class="wvnav-item {{ f_home }}" href="{{ site.url }}"><i class="wvsvg {{ f_home }}- bi {% if f_home =="wvnav-item-active" %}bi-house-heart{% else %}bi-house-heart{% endif %}"></i><div class="text-center">Home</div></a>
     <a class="wvnav-item {{ f_learn }}" href="{{ site.url }}/learn"><i class="wvsvg {{ f_learn }}-{{ path[1] }} bi {% if f_learn =="wvnav-item-active" %}bi-journal-code{% else %}bi-journal-code{% endif %}"></i><div class="text-center">Learn</div></a>
     <a class="wvnav-item {{ f_tools }}" href="{{ site.url }}/tools"><i class="wvsvg {{ f_tools }}-{{ path[1] }} bi {% if f_tools =="wvnav-item-active" %}bi-tools{% else %}bi-tools{% endif %}"></i><div class="text-center">Tools</div></a>
     <a class="wvnav-item {{ f_games }}" href="{{ site.url }}/games"><i class="wvsvg {{ f_games }}-{{ path[1] }} bi bi-controller"></i><div class="text-center">Games</div></a>
+    <a class="wvnav-item {{ f_tester }}" href="{{ site.url }}/tester"><i class="wvsvg {{ f_tester }}-{{ path[1] }} bi bi-display"></i><div class="text-center">Tester</div></a>
 </div>
 </footer>
 
