@@ -55,6 +55,9 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
+      - name: Test GDID YAML navigation updates
+        run: python -m unittest discover -s tests -p "test_gdid_yaml_manager.py"
+
       # Execute the GDID tracking script
       - name: Run GDID Tracker
         run: python assets/gdid_sets/gdid.py
