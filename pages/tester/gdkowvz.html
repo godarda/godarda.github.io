@@ -1,0 +1,24 @@
+---
+permalink: tester/gdkowvz
+title: Dead Pixel Checker
+description: "Inspect your display with fullscreen solid colors."
+tester_page: true
+tester_script: tester/screen-touch.js
+---
+
+<section class="tester-app" data-tester-app="dead-pixel" aria-labelledby="dead-pixel-title">
+    <div class="tester-app-header">
+        <h2 id="dead-pixel-title">Dead Pixel Checker</h2>
+        <p>Cycle through solid colors and inspect the screen for pixels that do not match the surrounding color. Use the fullscreen button for a closer check.</p>
+    </div>
+    <div class="pixel-test-stage" id="pixel-stage" data-color="black" role="img" aria-label="Solid black screen"></div>
+    <div class="tester-control-row" aria-label="Screen test colors">
+        <button class="btn-outline theme-secondary" type="button" data-pixel-color="red">Red</button>
+        <button class="btn-outline theme-secondary" type="button" data-pixel-color="green">Green</button>
+        <button class="btn-outline theme-secondary" type="button" data-pixel-color="blue">Blue</button>
+        <button class="btn-outline theme-secondary" type="button" data-pixel-color="black">Black</button>
+        <button class="btn-outline theme-secondary" type="button" data-pixel-color="white">White</button>
+        <button class="btn-outline theme-secondary" type="button" id="pixel-fullscreen">Fullscreen</button>
+    </div>
+    <p class="tester-status" id="pixel-status" role="status" aria-live="polite">Black selected. Tap or click the screen to cycle colors; press Escape to leave fullscreen.</p>
+</section>

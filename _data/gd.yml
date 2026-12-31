@@ -67,6 +67,10 @@ segments:
     url: tools
     parent: " Tools "
 
+  - title: Tester
+    url: tester
+    parent: " Tester "
+
   - title: Calculators
     url: calculators
     parent: " Calculators "

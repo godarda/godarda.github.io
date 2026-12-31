@@ -1,0 +1,16 @@
+---
+permalink: tester/gdakvwr
+title: Keyboard Key Tester
+description: "Press keys to see which keyboard inputs are detected."
+tester_page: true
+tester_script: tester/keyboard-mouse.js
+---
+
+<section class="tester-app" data-tester-app="keyboard" aria-labelledby="keyboard-title">
+    <div class="tester-app-header">
+        <h2 id="keyboard-title">Keyboard Key Tester</h2>
+        <p>Press keys to light them up. Modifier and browser-reserved keys may be handled by your operating system or browser instead.</p>
+    </div>
+    <div class="keyboard-test" id="keyboard-test" aria-label="On-screen keyboard"></div>
+    <p class="tester-status" id="keyboard-status" role="status" aria-live="polite">No key pressed yet.</p>
+</section>

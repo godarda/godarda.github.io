@@ -1,0 +1,23 @@
+---
+permalink: tester/gdbzvwc
+title: Screen Refresh Rate Test
+description: "Estimate display frame rate from live animation frames."
+tester_page: true
+tester_script: tester/screen-touch.js
+---
+
+<section class="tester-app" data-tester-app="refresh-rate" aria-labelledby="refresh-rate-title">
+    <div class="tester-app-header">
+        <h2 id="refresh-rate-title">Screen Refresh Rate Test</h2>
+        <p>This estimates the frame rate delivered to this page. Browser throttling, power-saving modes, and other apps can affect the reading; it is not a hardware certification.</p>
+    </div>
+    <div class="tester-reading">
+        <output class="tester-reading-value" id="refresh-fps">—</output>
+        <span class="tester-reading-unit">FPS estimate</span>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="refresh-start" type="button">Start test</button>
+        <button class="btn-outline theme-secondary" id="refresh-stop" type="button" disabled>Stop</button>
+    </div>
+    <p class="tester-status" id="refresh-status" role="status" aria-live="polite">Start the animation test when ready.</p>
+</section>

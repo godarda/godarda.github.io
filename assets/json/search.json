@@ -32,7 +32,11 @@ permalink: /search.json
                 {%- if first == false -%},{%- endif -%}
                 {%- assign first = false -%}
                 {%- assign cat = parts[1] | default: "other" -%}
-                { "title": {{ page.title | jsonify }}, "href": {{ page.url | jsonify }}, "category": {{ cat | jsonify }}, "content": {{ page.content | strip_html | strip_newlines | jsonify }} }
+                {%- assign search_content = page.content | strip_html | strip_newlines -%}
+                {%- if page.url == "/tester/" or page.games_page -%}
+                    {%- assign search_content = page.title -%}
+                {%- endif -%}
+                { "title": {{ page.title | jsonify }}, "href": {{ page.url | jsonify }}, "category": {{ cat | jsonify }}, "content": {{ search_content | jsonify }} }
             {%- endunless -%}
         {%- endif -%}
     {%- endfor -%}

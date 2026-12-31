@@ -1,0 +1,17 @@
+---
+permalink: tester/
+title: Tester
+description: "Quick, private browser tests for screens, audio, input devices, sensors, cameras, and network response."
+tester_page: true
+---
+
+<div class="tester-grid" aria-label="Device tests">
+    {%- for tester in site.data.tester.tester -%}
+    <a class="tester-card" href="{{ tester.url | relative_url }}">
+        <span class="tester-card-icon" aria-hidden="true"><i class="bi {{ tester.icon }}"></i></span>
+        <h2>{{ tester.title | escape }}</h2>
+        <p>{{ tester.description | escape }}</p>
+        <span class="tester-card-action">Run test <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {%- endfor -%}
+</div>

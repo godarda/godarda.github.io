@@ -1,0 +1,24 @@
+---
+permalink: tester/gdxebdi
+title: Vibration Meter
+description: "View live motion readings from supported device accelerometers."
+tester_page: true
+tester_script: tester/device-network.js
+---
+
+<section class="tester-app" data-tester-app="vibration" aria-labelledby="vibration-title">
+    <div class="tester-app-header">
+        <h2 id="vibration-title">Vibration Meter</h2>
+        <p>On a supported phone, allow motion access and place it on a stable surface. This shows motion readings; it is not a calibrated measurement instrument.</p>
+    </div>
+    <div class="tester-reading">
+        <output class="tester-reading-value" id="vibration-value">—</output>
+        <span class="tester-reading-unit">m/s² estimated motion</span>
+    </div>
+    <canvas class="tester-chart" id="vibration-chart" aria-label="Live device motion graph"></canvas>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="vibration-start" type="button">Enable motion test</button>
+        <button class="btn-outline theme-secondary" id="vibration-stop" type="button" disabled>Stop</button>
+    </div>
+    <p class="tester-status" id="vibration-status" role="status" aria-live="polite">Motion sensor access is requested only after you start the test.</p>
+</section>

@@ -1,0 +1,27 @@
+---
+permalink: tester/gdzxiwk
+title: Mouse Double-Click & Scroll Test
+description: "Check click timing and mouse-wheel or trackpad scroll input."
+tester_page: true
+tester_script: tester/keyboard-mouse.js
+---
+
+<section class="tester-app" data-tester-app="mouse" aria-labelledby="mouse-title">
+    <div class="tester-app-header">
+        <h2 id="mouse-title">Mouse Double-Click &amp; Scroll Test</h2>
+        <p>Click the target repeatedly to measure click intervals. Scroll inside the test area to check wheel or trackpad input.</p>
+    </div>
+    <button class="mouse-test-target" id="mouse-click-target" type="button">Click here</button>
+    <div class="tester-stats-grid">
+        <div class="tester-stat"><span>Clicks</span><output id="mouse-click-count">0</output></div>
+        <div class="tester-stat"><span>Fast pairs (&lt; 300 ms)</span><output id="mouse-double-count">0</output></div>
+        <div class="tester-stat"><span>Scroll distance</span><output id="mouse-scroll-distance">0 px</output></div>
+    </div>
+    <div class="mouse-scroll-test" id="mouse-scroll-test" tabindex="0" aria-label="Scrollable mouse wheel test area">
+        <div class="mouse-scroll-content">Scroll inside this area</div>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="mouse-reset" type="button">Reset test</button>
+    </div>
+    <p class="tester-status" id="mouse-status" role="status" aria-live="polite">A fast pair is a timing indicator, not proof of a faulty mouse.</p>
+</section>

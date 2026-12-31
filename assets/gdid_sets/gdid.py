@@ -360,12 +360,20 @@ class YamlManager:
         with self.lock:
             if yml_path not in self.cache:
                 try:
-                    self.cache[yml_path] = yaml.load(yml_path.read_text(encoding='utf-8'), Loader=Loader) or {}
+                    loaded_data = yaml.load(yml_path.read_text(encoding='utf-8'), Loader=Loader)
+                    self.cache[yml_path] = {} if loaded_data is None else loaded_data
                 except (yaml.YAMLError, FileNotFoundError) as e:
                     self.cache[yml_path] = {}
                     logger.error(f"Could not load or parse {yml_path.name}, skipping: {e}")
 
             data = self.cache[yml_path]
+            if not isinstance(data, dict):
+                logger.info(
+                    f"Skipping navigation update for {yml_path.name}: expected a mapping, "
+                    f"found {type(data).__name__}"
+                )
+                return
+
             updated = False
             found_section = False
             for section in data.get('grandparent', []):

@@ -3,6 +3,8 @@ grandparent:
   subtree: Common
   url: utilities/common
   children:
+  - url: utilities/common/gdwqzwa
+    title: Compass
   - url: utilities/common/gdcztzc
     title: Timer
   - url: utilities/common/gddwork

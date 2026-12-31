@@ -1,0 +1,20 @@
+---
+permalink: tester/gdusaww
+title: Touchscreen Dead-Zone Test
+description: "Paint across the grid to find touchscreen areas that miss input."
+tester_page: true
+tester_script: tester/screen-touch.js
+---
+
+<section class="tester-app" data-tester-app="touch-zones" aria-labelledby="touch-zones-title">
+    <div class="tester-app-header">
+        <h2 id="touch-zones-title">Touchscreen Dead-Zone Test</h2>
+        <p>Drag across the grid with one finger. Cells you touch will light up so you can spot areas that do not respond.</p>
+    </div>
+    <div id="touch-test-grid" class="touch-test-grid" role="application" aria-label="Touchscreen test grid. Drag across the grid to mark responsive areas."></div>
+    <div class="tester-control-row">
+        <output class="tester-inline-reading" id="touch-coverage">0 of 160 cells tested</output>
+        <button class="btn-outline theme-secondary" id="touch-reset" type="button">Clear grid</button>
+    </div>
+    <p class="tester-status" id="touch-status" role="status" aria-live="polite">Touch or drag across the grid to test it.</p>
+</section>

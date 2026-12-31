@@ -1,0 +1,20 @@
+---
+permalink: tester/gdpygyb
+title: Left / Right Speaker Test
+description: "Play a quiet tone through the left and right stereo channels."
+tester_page: true
+tester_script: tester/audio-mic.js
+---
+
+<section class="tester-app" data-tester-app="speaker-channels" aria-labelledby="speaker-channels-title">
+    <div class="tester-app-header">
+        <h2 id="speaker-channels-title">Left / Right Speaker Test</h2>
+        <p>Use a low listening volume. Connect stereo headphones or speakers, then play each channel to confirm where the sound comes from.</p>
+    </div>
+    <div class="tester-control-row">
+        <button class="btn-outline theme-secondary" id="speaker-left" type="button">Play left</button>
+        <button class="btn-outline theme-secondary" id="speaker-right" type="button">Play right</button>
+        <button class="btn-outline theme-secondary" id="speaker-both" type="button">Play both</button>
+    </div>
+    <p class="tester-status" id="speaker-status" role="status" aria-live="polite">Audio starts only when you choose a channel.</p>
+</section>

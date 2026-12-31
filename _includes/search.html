@@ -7,6 +7,7 @@
 
 {%- assign path = page.url | split: '/' -%}
 {%- if path[1] == nil -%}{%- assign home = true -%}{%- endif -%}
+{%- assign compact_search = include.compact | default: false -%}
 <!-- Set global JS variables for search context and JSON URL -->
 <script>window.gd_path1 = '{{ path[1] | default: "search" }}';</script>
 <script>window.gd_search_url = '{{ "/search.json" | relative_url }}';</script>
@@ -136,6 +137,70 @@
         margin-bottom: 0;
     }
 
+    .search-empty-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 22px 20px;
+        border: 1px solid color-mix(in srgb, #dc2626 42%, var(--surface-border));
+        border-radius: 16px;
+        background: linear-gradient(145deg, color-mix(in srgb, #dc2626 9%, var(--board-bc)), color-mix(in srgb, #dc2626 3%, var(--board-bc)));
+        box-shadow: 0 10px 28px color-mix(in srgb, #dc2626 9%, transparent);
+        color: var(--textcolor);
+    }
+
+    .search-page-container.search-no-results #hints-container {
+        margin-top: 4px !important;
+    }
+
+    .search-empty-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid color-mix(in srgb, #dc2626 34%, var(--surface-border));
+        border-radius: 50%;
+        background: color-mix(in srgb, #dc2626 12%, var(--board-bc));
+        color: #b91c1c;
+        font-size: 1.1rem;
+    }
+
+    .search-empty-card strong {
+        color: #991b1b;
+        font-size: 1rem;
+        font-weight: 650;
+    }
+
+    .search-empty-card p {
+        max-width: 36ch;
+        margin: 0;
+        color: var(--sidebar-tc);
+        line-height: 1.5;
+    }
+
+    [data-bs-theme="dark"] .search-empty-card {
+        border-color: color-mix(in srgb, #ef4444 54%, var(--surface-border));
+        background: linear-gradient(145deg, color-mix(in srgb, #ef4444 20%, var(--board-bc)), color-mix(in srgb, #ef4444 9%, var(--board-bc)));
+        box-shadow: 0 10px 28px color-mix(in srgb, #ef4444 12%, transparent);
+    }
+
+    [data-bs-theme="dark"] .search-empty-icon {
+        border-color: color-mix(in srgb, #ef4444 58%, var(--surface-border));
+        background: color-mix(in srgb, #ef4444 24%, var(--board-bc));
+        color: #fecaca;
+    }
+
+    [data-bs-theme="dark"] .search-empty-card strong {
+        color: #fecaca;
+    }
+
+    [data-bs-theme="dark"] .search-empty-card p {
+        color: color-mix(in srgb, #fecaca 76%, var(--sidebar-tc));
+    }
+
     @keyframes loading-slide {
         0% {
             transform: translateX(-100%);
@@ -173,11 +238,11 @@
         z-index: 1019;
     }
 </style>
-<div class="container search-page-container" {% if home %}style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;"{% endif %}>
+<div class="container search-page-container{% if compact_search %} search-page-compact{% endif %}" {% if home and compact_search != true %}style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;"{% endif %}>
     <div id="search-backdrop"></div>
     <center>
         <div class="col-12 sm:col-11 md:col-9 lg:col-7 xl:col-6 2xl:col-6 search-input-content">
-            {%- if home -%}
+            {%- if home and compact_search != true -%}
             <!-- Display site title and tagline only on the home page -->
             <h2 id="fc-{{ path[1] }}">GoDarda</h2>
             <h6 style="padding-top: 5px; padding-bottom: 10px;">{{ site.tagline }}</h6>
@@ -187,8 +252,8 @@
             <div id="GDS_input-{{ path[1] | default: 'search' }}" class="input-group input-group-lg search-input-group">
                 <!-- Search icon (visible by default) -->
                 <span id="search_icon" class="input-group-text"><i class="bi bi-search"></i></span>
-                <input id="GDSInput" class="form-control" type="text" tabindex="1"
-                    placeholder="{{ page.title }} (type to get the results)">
+                <input id="GDSInput" class="form-control" type="text" tabindex="1" aria-label="Search GoDarda"
+                    placeholder="{% if include.placeholder %}{{ include.placeholder | escape }}{% else %}{{ page.title }} (type to get the results){% endif %}">
                 <!-- Close/clear icon (hidden by default) -->
                 <span id="close_icon" class="input-group-text" style="display: none;"><i class="bi bi-x-lg"></i></span>
                 <!-- Voice search icon -->
@@ -206,6 +271,6 @@
 
         <!-- Main container where search results are rendered -->
         <div id="{{ path[1] | default: 'search' }}" class="col-12 sm:col-12 md:col-10 lg:col-8 xl:col-7 2xl:col-7"
-            style="text-align: left; margin-bottom: 30px;"></div>
+            style="text-align: left;"></div>
     </center>
 </div>
